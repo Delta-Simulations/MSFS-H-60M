@@ -1,6 +1,5 @@
 <ModelBehaviors>
 	<!-- Common Templates -->
-
 	<Include RelativeFile="DeltaSim_Variants_Template.xml"/>
 	<Include RelativeFile="DeltaSim_Switch_Template.xml"/>
 	<Include RelativeFile="DeltaSim_MFD_Template.xml"/>
