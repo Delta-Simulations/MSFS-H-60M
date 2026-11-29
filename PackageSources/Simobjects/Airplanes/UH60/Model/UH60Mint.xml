@@ -3,7 +3,6 @@
 <ModelInfo>
   <LODS>
     <LOD minSize="0" ModelFile="UH60Mint_LOD00.gltf" />
-
   </LODS>
   <Behaviors>
     <Include ModelBehaviorFile="Asobo\Exterior.xml" />
@@ -16,14 +15,6 @@
     <Include ModelBehaviorFile="Asobo\AircraftTypes\Rotorcrafts.xml" />
     <Include Path="DeltaSim-UH60\Index.xml" />
     <Component ID="BaseInteriorComponent">
-
-      <Component ID="SET_INITS">
-        <UseTemplate Name="ASOBO_GT_Update">
-          <UPDATE_ONCE>True</UPDATE_ONCE>
-          <UPDATE_CODE>
-          </UPDATE_CODE>
-        </UseTemplate>
-      </Component>
 
       <Component ID="MFD">
         <UseTemplate Name="DELTASIM_FDDCP_Template">
@@ -55,10 +46,10 @@
       <UseTemplate name="Generic_Anim_DELTASIM">
       <ANIM_NAME>CrewChief_Move</ANIM_NAME>
       <ANIM_CODE>
-          0
+          (L:H60_CrewChiefSeat_Move) 10 *
       </ANIM_CODE>
       <ANIM_LENGTH>10</ANIM_LENGTH>
-      <ANIM_LAG>200</ANIM_LAG>
+      <ANIM_LAG>100</ANIM_LAG>
       </UseTemplate>
 
       <Component ID="EFBBRT" Node="TABLET.002">
@@ -225,7 +216,6 @@
 
           </UseTemplate>
         </Component>
-
         <!-- <UseTemplate Name="ASOBO_ROTORCRAFT_Lever_Rotor_Brake_Template">
     <ANIM_NAME>Lever_Rotor_Brake</ANIM_NAME>
     <NODE_ID>Lever_Rotor_Brake</NODE_ID>

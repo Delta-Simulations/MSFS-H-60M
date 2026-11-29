@@ -28971,15 +28971,72 @@
 	};
 
 	const Dev_Page = () => {
-	  return /*#__PURE__*/jsxRuntime.jsx("g", {
-	    children: /*#__PURE__*/jsxRuntime.jsx("text", {
+	  const [heliSAS_controls_fcpSAS] = useSimVar("L:heliSAS_controls_fcpSAS", "bool");
+	  const [heliSAS_controls_fcpHDG] = useSimVar("L:heliSAS_controls_fcpHDG", "bool");
+	  const [heliSAS_controls_fcpNAV] = useSimVar("L:heliSAS_controls_fcpNAV", "bool");
+	  const [heliSAS_controls_fcpALT] = useSimVar("L:heliSAS_controls_fcpALT", "bool");
+	  const [heliSAS_controls_fcpSPD] = useSimVar("L:heliSAS_controls_fcpSPD", "bool");
+	  const [heliSAS_controls_fcpVRT] = useSimVar("L:heliSAS_controls_fcpVRT", "bool");
+	  const [heliSAS_controls_doFFB] = useSimVar("L:heliSAS_controls_doFFB", "bool");
+	  const [heliSAS_controls_doSprings] = useSimVar("L:heliSAS_controls_doSprings", "bool");
+	  const [heliSAS_controls_FTRonPress] = useSimVar("L:heliSAS_controls_FTRonPress", "bool");
+	  const [heliSAS_controls_FTRonRelease] = useSimVar("L:heliSAS_controls_FTRonRelease", "bool");
+	  return /*#__PURE__*/jsxRuntime.jsxs("g", {
+	    children: [/*#__PURE__*/jsxRuntime.jsx("text", {
 	      x: "1008",
 	      y: "541",
 	      fontSize: 19.5,
 	      className: "readouts",
 	      textAnchor: "end",
 	      children: "ADMIN LOGIN"
-	    })
+	    }), /*#__PURE__*/jsxRuntime.jsxs("text", {
+	      x: "20",
+	      y: "151",
+	      fontSize: 17,
+	      className: "readouts",
+	      textAnchor: "start",
+	      children: [/*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "0",
+	        children: ["heliSAS_controls_fcpSAS : ", heliSAS_controls_fcpSAS]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_fcpHDG : ", heliSAS_controls_fcpHDG]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_fcpNAV : ", heliSAS_controls_fcpNAV]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_fcpALT : ", heliSAS_controls_fcpALT]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_fcpSPD : ", heliSAS_controls_fcpSPD]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_fcpVRT : ", heliSAS_controls_fcpVRT]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_doFFB : ", heliSAS_controls_doFFB]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_doSprings : ", heliSAS_controls_doSprings]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_FTRonPress : ", heliSAS_controls_FTRonPress]
+	      }), /*#__PURE__*/jsxRuntime.jsxs("tspan", {
+	        x: "20",
+	        dy: "1.2em",
+	        children: ["heliSAS_controls_FTRonRelease : ", heliSAS_controls_FTRonRelease]
+	      })]
+	    })]
 	  });
 	};
 

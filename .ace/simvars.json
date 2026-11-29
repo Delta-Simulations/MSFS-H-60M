@@ -49,6 +49,36 @@
             "style": {
                 "type": 3
             }
+        },
+        {
+            "__uuid": "09bf1512-7fa6-4f6b-8c53-593cbc4ed04f",
+            "title": "MFD_pwr",
+            "varPrefix": "L",
+            "varName": "H60_MFD_1_PWR",
+            "varUnit": "number",
+            "style": {
+                "type": 3
+            }
+        },
+        {
+            "__uuid": "8cb884a6-af9c-4cbf-a51e-b28ba83ac016",
+            "title": "MODE mfd",
+            "varPrefix": "L",
+            "varName": "H60_MFD_1_MODE",
+            "varUnit": "number",
+            "style": {
+                "type": 1
+            }
+        },
+        {
+            "__uuid": "d5ddd63f-5cb6-4445-b13f-0800bd07a96d",
+            "title": "debug mdoe",
+            "varPrefix": "L",
+            "varName": "H60_MFD_Debug_Mode",
+            "varUnit": "bool",
+            "style": {
+                "type": 3
+            }
         }
     ]
 }

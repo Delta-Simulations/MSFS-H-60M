@@ -1,0 +1,1207 @@
+<ModelBehaviors>
+<!--
+Extracted autopilot / HeliSAS code from nd407_interior.xml.
+Source range: original lines 7755-8938.
+This is a transplant fragment, not a complete aircraft model file.
+Insert the Components under the target aircraft's <Behaviors> section.
+The original logic references the ASOBO_GT_Update, animation, interaction,
+and input-event templates, plus AS530/GPS and rotorcraft SimVars/events.
+Retain the original author's attribution and comply with the permission granted.
+-->
+
+    <Include ModelBehaviorFile="Asobo\Common.xml"/> 
+    <Include ModelBehaviorFile="Asobo\Airliner\AirlinerCommon.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\Boeing.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\FMC.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\GlassCockpit.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\Airbus.xml"/>
+    <Include Path="DeltaSim_Switch_Template.xml"/>
+    <Include Path="DeltaSim_Lighting_Template.xml"/>
+<Template Name="DELTASIM_Autopilot_System">
+
+<Component ID="CUSTOM_SAS_CENTER">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:heliSAS_controls_center_springs, bool) 1 == if{
+
+						(L:heliSAS_controls_FTRonRelease, bool) if{
+							(A:YOKE Y INDICATOR, percent over 100) 16384 * (L:heliSAS_SAS_trimYPos, number) + (>K:ROTOR_LONGITUDINAL_TRIM_SET)
+							(A:YOKE X INDICATOR, percent over 100) 16384 * (L:heliSAS_SAS_trimXPos, number) + (>K:ROTOR_LATERAL_TRIM_SET) 
+						}
+											
+						(L:ap_master_sw, bool) 1 == if{ 
+					
+							(A:YOKE Y INDICATOR, percent over 100) 16384 * (>L:heliSAS_SAS_stickYPos, number)
+							(A:YOKE X INDICATOR, percent over 100) 16384 * (>L:heliSAS_SAS_stickXPos, number)
+						
+							(A:ROTOR LONGITUDINAL TRIM PCT, percent over 100) 16384 * (>L:heliSAS_SAS_trimYPos, number)
+							(A:ROTOR LATERAL TRIM PCT, percent over 100) 16384 * (>L:heliSAS_SAS_trimXPos, number)
+
+					
+							(L:heliSAS_cmdPitchAtt, degree) 1 * (>L:pitch_trim, percent) (L:heliSAS_cmdRollAtt, degree) 1 * (>L:roll_trim, percent)
+							
+							(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_cmdPitchAtt, degree) - (>L:heliSAS_pitchAttDiff, degree)
+							(A:ATTITUDE INDICATOR BANK DEGREES, degree) (L:heliSAS_cmdRollAtt, degree) - (>L:heliSAS_rollAttDiff, degree)
+							
+							(L:pitch_trim, percent) s0 (A:AIRSPEED INDICATED, Knots) s2 (A:TOTAL WEIGHT, pounds) s3
+							l0 (A:ROTOR LONGITUDINAL TRIM PCT, percent) 0.50 * + l2 0.22 * + l3 0.001 * + 0.5 + (A:ATTITUDE INDICATOR PITCH DEGREES, degree) &gt; if{ (>K:ROTOR_LONGITUDINAL_TRIM_DEC) }
+							l0 (A:ROTOR LONGITUDINAL TRIM PCT, percent) 0.50 * + l2 0.22 * + l3 0.001 * + 0.5 + (A:ATTITUDE INDICATOR PITCH DEGREES, degree) &lt; if{ (>K:ROTOR_LONGITUDINAL_TRIM_INC) }
+
+							(L:roll_trim, percent) s1 
+							l1 (A:ROTOR LATERAL TRIM PCT, percent) 0.75 * + 1.33 - (A:ATTITUDE INDICATOR BANK DEGREES, degree) &gt; if{ (>K:ROTOR_LATERAL_TRIM_DEC) }
+							l1 (A:ROTOR LATERAL TRIM PCT, percent) 0.75 * + 1.33 - (A:ATTITUDE INDICATOR BANK DEGREES, degree) &lt; if{ (>K:ROTOR_LATERAL_TRIM_INC) }
+							
+							(L:trim_actu, number) 1 == if{ 
+							(A:ATTITUDE INDICATOR PITCH DEGREES, degree) 1 * (>L:ap_pitch_knob, enum) (A:ATTITUDE INDICATOR BANK DEGREES, degree) 1 * (>L:ap_roll_knob, enum)
+							0 (>L:trim_actu, number) }
+
+							(A:SIM ON GROUND, bool) 1 == (A:COLLECTIVE HANDLE POSITION, percent) 25 &lt; and if{
+								(A:ATTITUDE INDICATOR PITCH DEGREES, degree) 1 * (A:AIRSPEED INDICATED, Knots) 6 pow 0.0000000000015 * + (>L:heliSAS_cmdPitchAtt, degree)
+								(A:ATTITUDE INDICATOR BANK DEGREES, degree) (>L:heliSAS_cmdRollAtt, degree)
+								(A:COLLECTIVE HANDLE POSITION, percent) (>L:heliSAS_FTRColl, percent)
+								1 (>L:heliSAS_onGround, bool)
+							} els{
+								0 (>L:heliSAS_onGround, bool)
+							}							
+						}
+					}
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+
+<Component ID="CUSTOM_SAS_FFB">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:heliSAS_controls_FFB, bool) 1 == if{
+						(L:ap_master_sw, bool) 1 == if{ 
+							
+								(L:ap_pitch_knob, enum) 1 * (>L:pitch_trim, percent) (L:ap_roll_knob, enum) 1 * (>L:roll_trim, percent)
+								
+								(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_cmdPitchAtt, degree) - (>L:heliSAS_pitchAttDiff, degree)
+								(A:ATTITUDE INDICATOR BANK DEGREES, degree) (L:heliSAS_cmdRollAtt, degree) - (>L:heliSAS_rollAttDiff, degree)
+
+								(A:COLLECTIVE HANDLE POSITION, percent) (L:heliSAS_FTRColl, percent) - (>L:heliSAS_collDiff, percent)
+								(A:AIRSPEED INDICATED, Knots) 40 &gt; if{
+									(L:heliSAS_collDiff, percent) (L:heliSAS_FTRColl, percent) / 10 * (>L:heliSAS_collDeviation, number)
+								} els{
+									0 (>L:heliSAS_collDeviation, number)
+								}
+											
+								(L:pitch_trim, percent) s0 (A:AIRSPEED INDICATED, Knots) s2
+								(A:ROTOR LONGITUDINAL TRIM PCT, percent) 0.5 * (L:heliSAS_pitchAttDiff, degree) &gt; if{ (>K:ROTOR_LONGITUDINAL_TRIM_DEC) }
+								(A:ROTOR LONGITUDINAL TRIM PCT, percent) 0.5 * (L:heliSAS_pitchAttDiff, degree) &lt; if{ (>K:ROTOR_LONGITUDINAL_TRIM_INC) }
+
+								(L:roll_trim, percent) s1 
+								(A:ROTOR LATERAL TRIM PCT, percent) 1.5 * (L:heliSAS_rollAttDiff, degree) &gt; if{ (>K:ROTOR_LATERAL_TRIM_DEC) }
+								(A:ROTOR LATERAL TRIM PCT, percent) 1.5 * (L:heliSAS_rollAttDiff, degree) &lt; if{ (>K:ROTOR_LATERAL_TRIM_INC) }
+
+								(L:trim_actu, number) 1 == if{ 
+								(A:ATTITUDE INDICATOR PITCH DEGREES, degree) 1 * (>L:ap_pitch_knob, enum) (A:ATTITUDE INDICATOR BANK DEGREES, degree) 1 * (>L:ap_roll_knob, enum)
+								0 (>L:trim_actu, number) }
+								
+								(A:SIM ON GROUND, bool) 1 == (A:COLLECTIVE HANDLE POSITION, percent) 25 &lt; and if{
+									(A:ATTITUDE INDICATOR PITCH DEGREES, degree) 1 * (A:AIRSPEED INDICATED, Knots) 6 pow 0.0000000000015 * + (>L:heliSAS_cmdPitchAtt, degree)
+									(A:ATTITUDE INDICATOR BANK DEGREES, degree) (>L:heliSAS_cmdRollAtt, degree)
+									(A:COLLECTIVE HANDLE POSITION, percent) (>L:heliSAS_FTRColl, percent)
+									1 (>L:heliSAS_onGround, bool)
+								} els{
+									0 (>L:heliSAS_onGround, bool)
+								}
+													
+								(A:ROTOR LONGITUDINAL TRIM PCT, percent) -1 * (>L:FFB_SEMA_PCT_Y)												
+								(A:ROTOR LATERAL TRIM PCT, percent) -1 * (>L:FFB_SEMA_PCT_X)
+								
+								(A:ROTOR LONGITUDINAL TRIM PCT, percent) 0.5 * (L:heliSAS_collDeviation, number) + (>L:heliSAS_DEBUG_l0Value, number)
+								(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_cmdPitchAtt, degree) - (>L:heliSAS_DEBUG_pitchAttDiff, degree)
+								(L:heliSAS_cmdPitchAtt, degree) (>L:heliSAS_DEBUG_cmdPitch, degree)
+								(L:heliSAS_collDiff, percent) (L:heliSAS_FTRColl, percent) / 10 * (>L:heliSAS_DEBUG_collDeviation, number)
+							
+						}
+					}
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+
+<Component ID="SAS_ALT">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:ap_master_sw, bool) 1 == if{ 
+						(L:heliSAS_ALT_isActive, bool) if{
+							
+							(L:heliSAS_ALT_cmdALT, number) (A:INDICATED ALTITUDE, feet) - (>L:heliSAS_ALT_altDiff, number)
+							(L:heliSAS_cmdPitchAtt, degree) (>L:heliSAS_ALT_cmdPitchAtt, degree)
+							(L:heliSAS_ALT_altDiff, number) 7.5 / (>L:heliSAS_ALT_adjustedAltDiff, number)
+													
+							(L:heliSAS_ALT_altDiff, number) 0.005 &gt; if{
+								(L:heliSAS_ALT_cmdPitchAttStored, degree) (L:heliSAS_ALT_adjustedAltDiff, number) - (>L:heliSAS_cmdPitchAtt, degree)
+								(L:heliSAS_cmdPitchAtt, degree) -5 max 15 min (>L:heliSAS_cmdPitchAtt, degree)
+							}
+							
+							(L:heliSAS_ALT_altDiff, number) -0.005 &lt; if{
+								(L:heliSAS_ALT_cmdPitchAttStored, degree) (L:heliSAS_ALT_adjustedAltDiff, number) - (>L:heliSAS_cmdPitchAtt, degree)
+								(L:heliSAS_cmdPitchAtt, degree) -5 max 15 min (>L:heliSAS_cmdPitchAtt, degree)
+							}
+						} els{
+							(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (>L:heliSAS_ALT_cmdPitchAttStored, degree)
+						}
+					}	
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+
+<Component ID="SAS_HDG">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:ap_master_sw, bool) 1 == if{ 
+						(L:heliSAS_HDG_isActive, bool) if{
+							(A:HEADING INDICATOR, degrees) != (A:PLANE HEADING DEGREES MAGNETIC, degrees) if{ (>K:HEADING_GYRO_SET) }
+							(A:HEADING INDICATOR, degree) (>L:heliSAS_HDG_currentHDG, degree)
+							(L:needleHsiMarker, degree) (>L:heliSAS_HDG_cmdHDG, degree)
+							(A:AIRSPEED TRUE, Knots) 10 / (A:AIRSPEED TRUE, Knots) 20 / + (>L:heliSAS_HDG_standRateAngle, degree)
+													
+							(L:heliSAS_HDG_cmdHDG, degree) (L:heliSAS_HDG_currentHDG, degree) - abs (>L:heliSAS_HDG_hdgDiffRaw, degree)
+							(L:heliSAS_HDG_hdgDiffRaw, degree) -180 &lt; if{
+								(L:heliSAS_HDG_hdgDiffRaw, degree) 360 +
+							} els{
+								(L:heliSAS_HDG_hdgDiffRaw, degree) 180 &gt; if{
+									(L:heliSAS_HDG_hdgDiffRaw, degree) 360 -
+								} els{
+									(L:heliSAS_HDG_hdgDiffRaw, degree)
+								}
+							}
+							(>L:heliSAS_HDG_hdgDiffTemp, degree)							
+							
+							
+							(L:heliSAS_cmdRollAttStored, bool) ! if{
+								(L:heliSAS_cmdRollAtt, degree) (>L:heliSAS_cmdRollAttRef, degree)
+								1 (>L:heliSAS_cmdRollAttStored, bool)
+							}
+							
+							
+							(L:heliSAS_HDG_cmdHDG, degree)	(L:heliSAS_HDG_currentHDG, degree) - (>L:heliSAS_HDG_right_diff_temp, degree)
+							(L:heliSAS_HDG_right_diff_temp, degree) 0 &lt; if{ 
+							  (L:heliSAS_HDG_right_diff_temp, degree) 360 + 
+							} els{
+							  (L:heliSAS_HDG_right_diff_temp, degree) 
+							}
+							(>L:heliSAS_HDG_right_diff, degree)
+								360 (L:heliSAS_HDG_right_diff, degree) - (>L:heliSAS_HDG_left_diff, degree)
+								(L:heliSAS_HDG_right_diff, degree) 180 &lt; if{
+								1 (>L:heliSAS_HDG_turnDir, bool)
+							} els{
+								0 (>L:heliSAS_HDG_turnDir, bool)
+							} 
+							
+							
+							(L:heliSAS_HDG_hdgDiffTemp, degree) abs (>L:heliSAS_HDG_hdgDiff, degree)
+							(L:heliSAS_HDG_turnDir, bool) if{
+								(L:heliSAS_HDG_hdgDiff, degree) (L:heliSAS_HDG_standRateAngle, degree) &gt; if{ (L:heliSAS_HDG_standRateAngle, degree) -1 * (>L:heliSAS_cmdRollAtt, degree) }
+								(L:heliSAS_HDG_hdgDiff, degree) (L:heliSAS_HDG_standRateAngle, degree) &lt; if{ (L:heliSAS_HDG_hdgDiff, degree) -1 * (>L:heliSAS_cmdRollAtt, degree) }
+							}
+							(L:heliSAS_HDG_turnDir, bool) ! if{
+								(L:heliSAS_HDG_hdgDiff, degree) (L:heliSAS_HDG_standRateAngle, degree) &gt; if{ (L:heliSAS_HDG_standRateAngle, degree) 1 * (>L:heliSAS_cmdRollAtt, degree) }
+								(L:heliSAS_HDG_hdgDiff, degree) (L:heliSAS_HDG_standRateAngle, degree) &lt; if{ (L:heliSAS_HDG_hdgDiff, degree) 1 * (>L:heliSAS_cmdRollAtt, degree) }
+							}
+						} els{
+							0 (>L:heliSAS_cmdRollAttStored, bool)
+						}
+					}
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+
+<Component ID="SAS_NAV">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:ap_master_sw, bool) 1 == if{ 
+						(L:heliSAS_NAV_isArmed, bool) if{
+							(L:AS530_CDI_Source_1, Bool) if{
+								
+								1 (>L:heliSAS_NAV_isActive, bool)
+								0 (>L:heliSAS_HDG_isActive, bool)
+
+								
+								(A:HEADING INDICATOR, degrees) != (A:PLANE HEADING DEGREES MAGNETIC, degrees) if{ (>K:HEADING_GYRO_SET) }
+								(A:GPS GROUND MAGNETIC TRACK, degree) (>L:heliSAS_NAV_currentTRK, degree)
+								(L:heliSAS_cmdRollAtt, degree) (>L:heliSAS_NAV_cmdRollAtt, degree)
+								(L:WT_LNavData_CDI_Scale, number) 1852 / (>L:heliSAS_NAV_WTCdi, number)
+								(A:GPS CDI NEEDLE:1, number) (L:heliSAS_NAV_WTCdi, number) * (>L:heliSAS_NAV_cdiDev, number)
+								(A:AIRSPEED INDICATED, Knots) 10 / (A:AIRSPEED INDICATED, Knots) 20 / + (>L:heliSAS_NAV_standRateAngle, degree)
+								0 (>L:heliSAS_NAV_rollError, degree)
+									
+								(A:GPS WP DESIRED TRACK:1, degree) s0
+								l0 360 == if{
+									0 (>L:heliSAS_NAV_CDI, degree)
+								} els{
+									l0 (>L:heliSAS_NAV_CDI, degree)
+								}
+			
+								(L:heliSAS_NAV_CDI, degree) (L:heliSAS_NAV_crsDiff, degree) + (>L:heliSAS_NAV_cmdNAVraw, degree)							
+								(L:heliSAS_NAV_cmdNAVraw, degree) 0 &lt; if{
+									(L:heliSAS_NAV_cmdNAVraw, degree) 360 +
+								} els{
+									(L:heliSAS_NAV_cmdNAVraw, degree) 360 &gt; if{
+										(L:heliSAS_NAV_cmdNAVraw, degree) 360 -
+									} els{
+										(L:heliSAS_NAV_cmdNAVraw, degree)
+									}
+								}						
+								(>L:heliSAS_NAV_cmdNAV, degree)
+
+								(A:GPS WP DISTANCE:1, nautical miles) 4 &gt;= if{
+									(L:heliSAS_NAV_cdiDev, number) s1
+									l1 -31 &lt; if{ -45 (>L:heliSAS_NAV_crsDiff, degree) 0 (>L:heliSAS_NAV_tracking, bool) }
+									l1 -31 &gt;= l1 31 &lt;= and if{ (L:heliSAS_NAV_CDI, degree) (L:heliSAS_NAV_cdiDev, number) (>L:heliSAS_NAV_crsDiff, degree) 1 (>L:heliSAS_NAV_tracking, bool) }
+									l1 31 &gt; if{ 45 (>L:heliSAS_NAV_crsDiff, degree) 0 (>L:heliSAS_NAV_tracking, bool) }
+								} els{
+									(L:heliSAS_NAV_cdiDev, number) s1
+									l1 -45 &lt; if{ -45 (>L:heliSAS_NAV_crsDiff, degree) 0 (>L:heliSAS_NAV_tracking, bool) }
+									l1 -45 &gt;= l1 45 &lt;= and if{ (L:heliSAS_NAV_CDI, degree) (L:heliSAS_NAV_cdiDev, number) (>L:heliSAS_NAV_crsDiff, degree) 1 (>L:heliSAS_NAV_tracking, bool) }
+									l1 45 &gt; if{ 45 (>L:heliSAS_NAV_crsDiff, degree) 0 (>L:heliSAS_NAV_tracking, bool) }
+								}
+									
+								(L:heliSAS_NAV_cmdNAV, degree)	(L:heliSAS_NAV_currentTRK, degree) - (>L:heliSAS_NAV_right_diff_temp, degree)
+								(L:heliSAS_NAV_right_diff_temp, degree) 0 &lt; if{ 
+								  (L:heliSAS_NAV_right_diff_temp, degree) 360 + 
+								} els{
+								  (L:heliSAS_NAV_right_diff_temp, degree) 
+								}
+								(>L:heliSAS_NAV_right_diff, degree)
+
+								360 (L:heliSAS_NAV_right_diff, degree) - (>L:heliSAS_NAV_left_diff, degree)
+
+								(L:heliSAS_NAV_right_diff, degree) 180 &lt; if{
+									1 (>L:heliSAS_NAV_turnDir, bool)
+								} els{
+									0 (>L:heliSAS_NAV_turnDir, bool)
+								} 
+									
+								(L:heliSAS_NAV_cmdNAV, degree) (L:heliSAS_NAV_currentTRK, degree) - (>L:heliSAS_NAV_hdgDiffRaw, degree)
+								(L:heliSAS_NAV_hdgDiffRaw, degree) -180 &lt; if{
+									(L:heliSAS_NAV_hdgDiffRaw, degree) 360 +
+								} els{
+									(L:heliSAS_NAV_hdgDiffRaw, degree) 180 &gt; if{
+										(L:heliSAS_NAV_hdgDiffRaw, degree) 360 -
+									} els{
+										(L:heliSAS_NAV_hdgDiffRaw, degree)
+									}
+								}
+								(>L:heliSAS_NAV_hdgDiff, degree)
+
+								(L:heliSAS_NAV_hdgDiff, degree) abs (>L:heliSAS_NAV_hdgDiffAbs, degree)
+								(L:heliSAS_NAV_turnDir, bool) if{ 
+									(L:heliSAS_NAV_hdgDiffAbs, degree ) (L:heliSAS_NAV_standRateAngle, degree) &gt; if{ (L:heliSAS_NAV_standRateAngle, degree) -1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }
+									(L:heliSAS_NAV_hdgDiffAbs, degree) (L:heliSAS_NAV_standRateAngle, degree) &lt; if{ (L:heliSAS_NAV_hdgDiffAbs, degree) -1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }
+								}	
+								(L:heliSAS_NAV_turnDir, bool) ! if{ 
+									(L:heliSAS_NAV_hdgDiffAbs, degree) (L:heliSAS_NAV_standRateAngle, degree) &gt; if{ (L:heliSAS_NAV_standRateAngle, degree) 1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }
+									(L:heliSAS_NAV_hdgDiffAbs, degree) (L:heliSAS_NAV_standRateAngle, degree) &lt; if{ (L:heliSAS_NAV_hdgDiffAbs, degree) 1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }						
+								}
+							}
+							
+							(L:AS530_CDI_Source_1, Bool) ! if{
+							
+								0 (>L:heliSAS_NAV_isActive, bool)
+							
+								(A:NAV DME:1, nautical miles) (>L:heliSAS_NAV_DMEDist, number)
+								(A:GPS GROUND MAGNETIC TRACK, degree) (>L:heliSAS_NAV_currentTRK, degree)
+								(L:heliSAS_cmdRollAtt, degree) (>L:heliSAS_NAV_cmdRollAtt, degree)
+								(A:NAV CDI:1, number) (>L:heliSAS_NAV_cdiDev, number)
+								(A:AIRSPEED TRUE, Knots) 10 / (A:AIRSPEED TRUE, Knots) 20 / + (>L:heliSAS_NAV_standRateAngle, degree)
+								(L:needleHsiMarker, degree) (>L:heliSAS_NAV_HDGbug, degree)
+
+																			
+								(A:NAV RADIAL ERROR:1, degree) abs (>L:heliSAS_NAV_relBear, degree)	
+								(L:heliSAS_NAV_relBear, radians) sin (L:heliSAS_NAV_DMEDist, number) * abs (>L:heliSAS_NAV_dist90, number)
+								(L:heliSAS_NAV_dist90, number) (L:heliSAS_NAV_dist90, number) * 2 * sqrt (>L:heliSAS_NAV_dist45, number)
+								(L:heliSAS_NAV_dist45, number) (A:GPS GROUND SPEED, knots) / 3600 * (>L:heliSAS_NAV_radCrossTimeSec, seconds)								
+								
+								(A:NAV OBS:1, degree) s0
+								l0 360 == if{
+									0 (>L:heliSAS_NAV_CDI, degree)
+								} els{
+									l0 (>L:heliSAS_NAV_CDI, degree)
+								}							
+								
+								(L:heliSAS_NAV_turnDir, bool) if{
+									(L:heliSAS_NAV_CDI, degree) 15 - (>L:heliSAS_NAV_15minusRaw, degree)
+								} els{
+									(L:heliSAS_NAV_CDI, degree) 15 + (>L:heliSAS_NAV_15plusRaw, degree)
+								}
+											
+								(L:heliSAS_NAV_15minusRaw, degree) 0 &lt; if{ 
+									(L:heliSAS_NAV_15minusRaw, degree) 360 + (>L:heliSAS_NAV_15minus, degree) 
+								} els{
+									(L:heliSAS_NAV_15minusRaw, degree) (>L:heliSAS_NAV_15minus, degree)
+								} 
+								(L:heliSAS_NAV_15plusRaw, degree) 360 &gt; if{ 
+									(L:heliSAS_NAV_15plusRaw, degree) 360 - (>L:heliSAS_NAV_15plus, degree) 
+								} els{
+									(L:heliSAS_NAV_15plusRaw, degree) (>L:heliSAS_NAV_15plus, degree)
+								}							
+
+
+								(L:needleHsiMarker, degree) (L:heliSAS_NAV_CDI, degree) - dnor (>L:heliSAS_NAV_CDIHDG_diffRaw, degree)
+								(L:heliSAS_NAV_CDIHDG_diffRaw, degree) -180 &lt; if{
+									(L:heliSAS_NAV_CDIHDG_diffRaw, degree) 360 +
+								} els{
+									(L:heliSAS_NAV_CDIHDG_diffRaw, degree) 180 &gt; if{
+										(L:heliSAS_NAV_CDIHDG_diffRaw, degree) 360 -
+									} els{
+										(L:heliSAS_NAV_CDIHDG_diffRaw, degree)
+									}
+								}
+								(>L:heliSAS_NAV_CDIHDG_diff, degree)
+								
+								(L:heliSAS_HDG_isActive, bool) if{
+									(L:heliSAS_NAV_CDIHDG_diff, degree) 3 / abs (>L:heliSAS_NAV_turntime, number)
+								} els{
+									15 (>L:heliSAS_NAV_turntime, number)	
+								}
+								
+								(L:heliSAS_NAV_radCrossTimeSec, seconds) (L:heliSAS_NAV_turntime, number) &lt;= if{
+									0 (>L:heliSAS_NAV_crsDiff, degree)
+									(A:NAV SIGNAL:1, number) 10 &gt; if{
+										(L:heliSAS_NAV_currentTRK, degree) (L:heliSAS_NAV_15plus, degree) &lt; (L:heliSAS_NAV_currentTRK, degree) (L:heliSAS_NAV_15minus, degree) &gt; or if{
+											(L:heliSAS_NAV_cdiDev, number) 0.5 * (>L:heliSAS_NAV_crsDiff, degree)
+											1 (>L:heliSAS_NAV_tracking, bool)
+											1 (>L:heliSAS_NAV_isActive, bool)
+											0 (>L:heliSAS_HDG_isActive, bool)
+										} els{
+											(L:heliSAS_NAV_tracking, bool) if{
+												(A:NAV CDI:1, number) -25 &lt; (A:NAV CDI:1, number) 25 &gt; or if{ (L:heliSAS_NAV_cdiDev, number) 0.5 * (>L:heliSAS_NAV_crsDiff, degree) }												
+											}
+										}									
+									} els{	 
+										0 (>L:heliSAS_NAV_crsDiff, degree)
+									}
+								} els{
+									0 (>L:heliSAS_NAV_tracking, bool)
+									0 (>L:heliSAS_NAV_isActive, bool)
+									(A:NAV CDI:1, number) 0 &gt; if{
+										45 (>L:heliSAS_NAV_crsDiff, degree)
+									} els{
+										-45 (>L:heliSAS_NAV_crsDiff, degree)
+									}
+								}
+
+
+								(L:heliSAS_NAV_CDI, degree) (L:heliSAS_NAV_crsDiff, degree) + (>L:heliSAS_NAV_cmdNAVraw, degree)							
+								(L:heliSAS_NAV_cmdNAVraw, degree) 0 &lt; if{
+									(L:heliSAS_NAV_cmdNAVraw, degree) 360 +
+								} els{
+									(L:heliSAS_NAV_cmdNAVraw, degree) 360 &gt; if{
+										(L:heliSAS_NAV_cmdNAVraw, degree) 360 -
+									} els{
+										(L:heliSAS_NAV_cmdNAVraw, degree)
+									}
+								}						
+								(>L:heliSAS_NAV_cmdNAV, degree)								
+								
+								(L:heliSAS_NAV_cmdNAV, degree)	(L:heliSAS_NAV_currentTRK, degree) - (>L:heliSAS_NAV_right_diff_temp, degree)
+								(L:heliSAS_NAV_right_diff_temp, degree) 0 &lt; if{ 
+								  (L:heliSAS_NAV_right_diff_temp, degree) 360 + 
+								} els{
+								  (L:heliSAS_NAV_right_diff_temp, degree) 
+								}
+								(>L:heliSAS_NAV_right_diff, degree)
+
+								360 (L:heliSAS_NAV_right_diff, degree) - (>L:heliSAS_NAV_left_diff, degree)
+								(L:heliSAS_NAV_right_diff, degree) 180 &lt; if{
+									1 (>L:heliSAS_NAV_turnDir, bool)
+								} els{
+									0 (>L:heliSAS_NAV_turnDir, bool)
+								} 
+								
+								(L:heliSAS_NAV_cmdNAV, degree) (L:heliSAS_NAV_currentTRK, degree) - (>L:heliSAS_NAV_hdgDiffRaw, degree)
+								(L:heliSAS_NAV_hdgDiffRaw, degree) -180 &lt; if{
+									(L:heliSAS_NAV_hdgDiffRaw, degree) 360 +
+								} els{
+									(L:heliSAS_NAV_hdgDiffRaw, degree) 180 &gt; if{
+										(L:heliSAS_NAV_hdgDiffRaw, degree) 360 -
+									} els{
+										(L:heliSAS_NAV_hdgDiffRaw, degree)
+									}
+								}
+								(>L:heliSAS_NAV_hdgDiff, degree)
+								
+								(L:heliSAS_NAV_hdgDiff, degree) abs (>L:heliSAS_NAV_hdgDiffAbs, degree)
+								
+								(L:heliSAS_HDG_isActive, bool) ! if{
+									(L:heliSAS_NAV_turnDir, bool) if{ 
+										(L:heliSAS_NAV_hdgDiffAbs, degree ) (L:heliSAS_NAV_standRateAngle, degree) &gt; if{ (L:heliSAS_NAV_standRateAngle, degree) -1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }
+										(L:heliSAS_NAV_hdgDiffAbs, degree) (L:heliSAS_NAV_standRateAngle, degree) &lt; if{ (L:heliSAS_NAV_hdgDiffAbs, degree) -1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }
+									}	
+									(L:heliSAS_NAV_turnDir, bool) ! if{ 
+										(L:heliSAS_NAV_hdgDiffAbs, degree) (L:heliSAS_NAV_standRateAngle, degree) &gt; if{ (L:heliSAS_NAV_standRateAngle, degree) 1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }
+										(L:heliSAS_NAV_hdgDiffAbs, degree) (L:heliSAS_NAV_standRateAngle, degree) &lt; if{ (L:heliSAS_NAV_hdgDiffAbs, degree) 1 * (L:heliSAS_NAV_rollError, degree) + (>L:heliSAS_cmdRollAtt, degree) }						
+									}
+								}
+								
+							}
+						
+					}
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+<Component ID="SAS_SPD">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:ap_master_sw, bool) 1 == if{ 				
+						(L:heliSAS_SPD_isActive, bool) if{
+
+							(L:heliSAS_SPD_cmdIAS, number) (A:AIRSPEED INDICATED, Knots) - (>L:heliSAS_SPD_iasDiff, number)
+							(L:heliSAS_SPD_iasDiff, number) 400 / (>L:heliSAS_SPD_pitchCorrection, number)
+							(L:heliSAS_cmdPitchAtt, degree) (>L:heliSAS_SPD_cmdPitchAtt, degree)
+							(L:heliSAS_SPD_cmdPitchAttStored, degree) 1.75 - (>L:heliSAS_SPD_cmdPitchAttStoredMax, degree)
+							(L:heliSAS_SPD_cmdPitchAttStored, degree) 1.75 + (>L:heliSAS_SPD_cmdPitchAttStoredMin, degree)
+
+							(L:heliSAS_SPD_iasDiff, number) 0.1 &gt; if{ (L:heliSAS_cmdPitchAtt, degree) (L:heliSAS_SPD_iasDiff, number) 1000 / + (>L:heliSAS_cmdPitchAtt, degree) }
+							(L:heliSAS_SPD_iasDiff, number) -0.1 &lt; if{ (L:heliSAS_cmdPitchAtt, degree) (L:heliSAS_SPD_iasDiff, number) 1000 / + (>L:heliSAS_cmdPitchAtt, degree) }
+						}		
+					}         	
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+
+<Component ID="SAS_VRT">
+		<UseTemplate Name="ASOBO_GT_Update">
+			<FREQUENCY>120</FREQUENCY>
+				<UPDATE_CODE>					
+					(L:ap_master_sw, bool) 1 == if{ 				
+						(L:heliSAS_VRT_isArmed, bool) if{
+
+									(L:heliSAS_cmdPitchAtt, degree) (>L:heliSAS_VRT_cmdPitchAtt, degree)					
+
+									0.000001 0.01 (A:GPS VERTICAL ANGLE ERROR, degree) rng if{
+										1 (>L:heliSAS_VRT_gsCaptured, bool)
+										0 (>L:heliSAS_controls_fcpALT, bool)
+										0 (>L:heliSAS_controls_fcpSPD, bool)
+
+									}
+
+									0.000001 0.01 (A:NAV GLIDE SLOPE ERROR:1, degree) rng if{
+										1 (>L:heliSAS_VRT_gsCaptured, bool)
+										0 (>L:heliSAS_controls_fcpALT, bool)
+										0 (>L:heliSAS_controls_fcpSPD, bool)
+
+									}
+								
+									(L:AS530_CDI_Source_1, Bool) if{
+										(L:heliSAS_VRT_gsCaptured, bool) if{
+											1 (>L:heliSAS_VRT_isActive, bool)
+											
+											(A:GPS VERTICAL ANGLE ERROR, degree) 0.0001 &gt; if{
+												(L:heliSAS_VRT_cmdPitchAttStored, degree) (A:GPS VERTICAL ANGLE ERROR, degree) 37 * + -5 max 10 min (>L:heliSAS_cmdPitchAtt, degree)
+											} 
+											(A:GPS VERTICAL ANGLE ERROR, degree) -0.0001 &lt; if{
+												(L:heliSAS_VRT_cmdPitchAttStored, degree) (A:GPS VERTICAL ANGLE ERROR, degree) 37 * + -5 max 10 min (>L:heliSAS_cmdPitchAtt, degree)
+											}
+										}
+									}
+									
+									(L:AS530_CDI_Source_1, Bool) ! (A:NAV GS FLAG:1, bool) and if{
+										(L:heliSAS_VRT_gsCaptured, bool) if{									
+											1 (>L:heliSAS_VRT_isActive, bool)
+
+											(A:NAV GLIDE SLOPE ERROR:1, degree) 0.0001 &gt; if{
+												(L:heliSAS_VRT_cmdPitchAttStored, degree) (A:NAV GLIDE SLOPE ERROR:1, degree) 37 * + -5 max 10 min (>L:heliSAS_cmdPitchAtt, degree)
+											} 
+											(A:NAV GLIDE SLOPE ERROR:1, degree) -0.0001 &lt; if{
+												(L:heliSAS_VRT_cmdPitchAttStored, degree) (A:NAV GLIDE SLOPE ERROR:1, degree) 37 * + -5 max 10 min (>L:heliSAS_cmdPitchAtt, degree)
+											}
+										}
+									}		
+						} els{
+							0 (>L:heliSAS_VRT_isArmed, bool)
+							0 (>L:heliSAS_VRT_gsCaptured, bool)
+							0 (>L:heliSAS_VRT_isActive, bool)
+							(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (>L:heliSAS_VRT_cmdPitchAttStored, degree)
+						}
+					}         	
+				</UPDATE_CODE>
+		</UseTemplate>
+</Component>
+
+
+	
+<!--BINDINGS -->
+
+<Component ID="BINDS">
+
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>CONTROLS FFB</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>TOGGLE_STARTER2</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_doFFB, bool) ! (>L:heliSAS_controls_doFFB, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>CONTROLS CENTER SPRINGS</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>TOGGLE_STARTER3</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_doSprings, bool) ! (>L:heliSAS_controls_doSprings, bool)
+			</SET_CODE>
+		</UseInputEvent>		
+
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>AP TOGGLE</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_MASTER</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_fcpSAS, bool) ! (>L:heliSAS_controls_fcpSAS, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FTR AP DISC</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_ATT_HOLD_OFF</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_FTRonPress, bool) 1 (>L:heliSAS_controls_FTRonPress, bool)
+				(L:heliSAS_controls_FTRonRelease, bool) 0 (>L:heliSAS_controls_FTRonRelease, bool)
+			</SET_CODE>
+		</UseInputEvent>
+
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FORCE TRIM RELEASE</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_ATT_HOLD_ON</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_FTRonRelease, bool) ! (>L:heliSAS_controls_FTRonRelease, bool)
+				(L:heliSAS_controls_FTRonPress, bool) 0 (>L:heliSAS_controls_FTRonPress, bool)
+			</SET_CODE>
+		</UseInputEvent>
+
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FCP_ALT_BUTTON</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_ALT_HOLD</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_fcpALT, bool) ! (>L:heliSAS_controls_fcpALT, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FCP_HDG_BUTTON</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_HDG_HOLD</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_fcpHDG, bool) ! (>L:heliSAS_controls_fcpHDG, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FCP_NAV_BUTTON</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_NAV1_HOLD</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_fcpNAV, bool) ! (>L:heliSAS_controls_fcpNAV, bool)
+			</SET_CODE>
+		</UseInputEvent>		
+
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FCP_SPD_BUTTON</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_AIRSPEED_HOLD</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_fcpSPD, bool) ! (>L:heliSAS_controls_fcpSPD, bool)
+			</SET_CODE>
+		</UseInputEvent>
+
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>FCP_VRT_BUTTON</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_APR_HOLD</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_fcpVRT, bool) ! (>L:heliSAS_controls_fcpVRT, bool)
+			</SET_CODE>
+		</UseInputEvent>		
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>PITCH TRIM INC</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_PITCH_REF_INC_UP</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_hatAFT, bool) ! (>L:heliSAS_controls_hatAFT, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>PITCH TRIM DEC</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_PITCH_REF_INC_DN</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_hatFWD, bool) ! (>L:heliSAS_controls_hatFWD, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>ROLL TRIM INC</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_MAX_BANK_DEC</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_hatLEFT, bool) ! (>L:heliSAS_controls_hatLEFT, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+		<UseInputEvent ID="PROCEDURE">
+			<INPUT_EVENT_ID_SOURCE>PROCEDURE</INPUT_EVENT_ID_SOURCE>
+			<IE_NAME>ROLL TRIM DEC</IE_NAME>
+			<SET_ARG_COUNT>1</SET_ARG_COUNT>
+			<BINDING_SET_0>L0</BINDING_SET_0>
+			<BINDING_SET_0_PARAM_0>1</BINDING_SET_0_PARAM_0>
+			<BINDING_SET_0_EVENT_ID>AP_MAX_BANK_INC</BINDING_SET_0_EVENT_ID>
+			<BINDING_SET_0_EVENT_ID_ONLY>True</BINDING_SET_0_EVENT_ID_ONLY>
+			<INC_CODE>1 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</INC_CODE>
+			<DEC_CODE>0 (&gt;B:#INPUT_EVENT_ID_SOURCE#_#IE_NAME#_Set)</DEC_CODE>
+			<SET_CODE>
+				(L:heliSAS_controls_hatRIGHT, bool) ! (>L:heliSAS_controls_hatRIGHT, bool)
+			</SET_CODE>
+		</UseInputEvent>
+		
+</Component>
+
+<!--BINDING EXPORTS-->
+<Component ID="CONTROLS_SET">
+<UseTemplate Name="ASOBO_GT_Update">
+    <FREQUENCY>120</FREQUENCY>
+    <UPDATE_CODE>
+		(L:heliSAS_controls_doSprings, bool) if{
+			(L:heliSAS_controls_center_springs, bool) ! if{
+				1 (>L:heliSAS_controls_center_springs, bool)
+				0 (>L:heliSAS_controls_doFFB, bool)
+			}
+		} els{
+			0 (>L:heliSAS_controls_center_springs, bool)
+		}
+		
+		(L:heliSAS_controls_doFFB, bool) if{
+			(L:heliSAS_controls_FFB, bool) ! if{
+				1 (>L:heliSAS_controls_FFB, bool)
+				0 (>L:heliSAS_controls_doSprings, bool)
+			}
+		} els{
+			0 (>L:heliSAS_controls_FFB, bool)
+		}
+
+		(L:heliSAS_controls_fcpSAS, bool) if{
+			(L:heliSAS_fcpSASButton, bool) ! if{ 
+				1 (>L:heliSAS_fcpSASButton, bool)
+				1 (>L:ap_master_sw, bool)				
+			}
+		} els{
+			0 (>L:ap_master_sw, bool)
+			0 (>L:heliSAS_fcpSASButton, bool) 
+			0 (>L:heliSAS_controls_fcpSAS, bool)
+			0 (>L:heliSAS_controls_fcpHDG, bool)
+			0 (>L:heliSAS_controls_fcpNAV, bool)
+			0 (>L:heliSAS_controls_fcpSPD, bool)
+			0 (>L:heliSAS_controls_fcpALT, bool)
+			0 (>L:heliSAS_controls_fcpVRT, bool)			
+		}	
+
+		(L:heliSAS_controls_FTRonPress, bool) if{
+			(L:heliSAS_fcpSASButton, bool) if{
+				0 (>L:ap_master_sw, bool)
+			}
+		}
+
+		(L:heliSAS_controls_FTRonRelease, bool) if{			
+			(L:heliSAS_fcpSASButton, bool) if{
+				(L:heliSAS_FTR, bool) ! if{ 1 (>L:heliSAS_FTR, bool) }
+				(L:heliSAS_FTR, bool) if{
+					(A:INDICATED ALTITUDE, feet) (>L:heliSAS_ALT_cmdALT, number)
+					(A:AIRSPEED INDICATED, Knots) (>L:heliSAS_SPD_cmdIAS, number)
+					(L:heliSAS_controls_doFFB, bool) if{
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (>L:heliSAS_cmdPitchAtt, degree)
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (>L:heliSAS_SPD_cmdPitchAttStored, degree)
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (>L:heliSAS_ALT_cmdPitchAttStored, degree)						
+					} els{
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_pitchTAScorrection, number) - (>L:heliSAS_cmdPitchAtt, degree)
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_pitchTAScorrection, number) - (>L:heliSAS_SPD_cmdPitchAttStored, degree)
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_pitchTAScorrection, number) - (>L:heliSAS_ALT_cmdPitchAttStored, degree)
+					}
+					(A:ATTITUDE INDICATOR BANK DEGREES, degree) (>L:heliSAS_cmdRollAtt, degree)
+					(A:COLLECTIVE HANDLE POSITION, percent) (>L:heliSAS_FTRColl, percent)
+					0 (>L:heliSAS_controls_FTRonRelease, bool)
+					1 (>L:ap_master_sw, bool)
+				}
+			}
+		}
+				
+		(L:heliSAS_fcpSASButton, bool) if{	
+			(L:heliSAS_controls_fcpHDG, bool) (L:heliSAS_HDG_previous_HDG, bool) != if{ 
+				(L:heliSAS_controls_fcpHDG, bool) if{
+					(L:heliSAS_NAV_isActive, bool) (L:heliSAS_NAV_isArmed, bool) or if{
+						0 (>L:heliSAS_NAV_isArmed, bool)
+						0 (>L:heliSAS_NAV_isActive, bool)
+						0 (>L:heliSAS_NAV_tracking, bool)
+						0 (>L:heliSAS_controls_fcpNAV, bool)
+					}
+					1 (>L:heliSAS_HDG_isActive, bool)
+				} els{
+					0 (>L:heliSAS_HDG_isActive, bool)
+				}
+				(L:heliSAS_controls_fcpHDG, bool) (>L:heliSAS_HDG_previous_HDG, bool)
+			}
+		} els{
+			0 (>L:heliSAS_HDG_isActive, bool)
+		}
+
+		(L:heliSAS_fcpSASButton, bool) if{	
+			(L:heliSAS_controls_fcpNAV, bool) (L:heliSAS_NAV_previous_NAV, bool) != if{
+				(L:heliSAS_controls_fcpNAV, bool) if{
+					1 (>L:heliSAS_NAV_isArmed, bool)
+				} els{
+					0 (>L:heliSAS_NAV_isArmed, bool)
+					0 (>L:heliSAS_NAV_isActive, bool)
+					0 (>L:heliSAS_NAV_tracking, bool)
+				}
+				(L:heliSAS_controls_fcpNAV, bool) (>L:heliSAS_NAV_previous_NAV, bool)
+			}
+		} els{
+			0 (>L:heliSAS_NAV_isArmed, bool)
+			0 (>L:heliSAS_NAV_isActive, bool)
+			0 (>L:heliSAS_NAV_tracking, bool)
+		}
+
+		(L:heliSAS_fcpSASButton, bool) if{				
+			(L:heliSAS_controls_fcpSPD, bool) if{ 
+				(L:heliSAS_SPD_isActive, bool) ! if{
+					1 (>L:heliSAS_SPD_isActive, bool) 
+					0 (>L:heliSAS_controls_fcpALT, bool)
+					(A:AIRSPEED INDICATED, Knots) (>L:heliSAS_SPD_cmdIAS, number)
+					(L:heliSAS_controls_doFFB, bool) if{
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (>L:heliSAS_SPD_cmdPitchAttStored, degree)
+					} els{
+
+						(A:ATTITUDE INDICATOR PITCH DEGREES, degree) (L:heliSAS_pitchTAScorrection, number) - (>L:heliSAS_SPD_cmdPitchAttStored, degree)
+					}
+				}
+			} els{
+				0 (>L:heliSAS_SPD_isActive, bool)
+			}
+		} els{
+			0 (>L:heliSAS_SPD_isActive, bool)
+		}
+		
+		(L:heliSAS_fcpSASButton, bool) if{				
+			(L:heliSAS_controls_fcpALT, bool) if{
+				(L:heliSAS_ALT_isActive, bool) ! if{
+					1 (>L:heliSAS_ALT_isActive, bool) 
+					0 (>L:heliSAS_controls_fcpSPD, bool)
+					0 (>L:heliSAS_controls_fcpVRT, bool)
+					(A:INDICATED ALTITUDE, feet) (>L:heliSAS_ALT_cmdALT, number)
+				}
+			} els{
+				0 (>L:heliSAS_ALT_isActive, bool)
+			}
+		} els{
+			0 (>L:heliSAS_ALT_isActive, bool)
+		}
+		
+
+		(L:heliSAS_fcpSASButton, bool) if{
+			(L:heliSAS_NAV_isActive, bool) (L:heliSAS_NAV_isArmed, bool) or if{
+				0.1 0.9 (L:heliSAS_NAV_WTCdi, number) rng (A:HSI HAS LOCALIZER, Bool) or if{
+					(L:heliSAS_controls_fcpVRT, bool) if{
+						1 (>L:heliSAS_VRT_isArmed, bool) 
+					} els{
+						0 (>L:heliSAS_VRT_isArmed, bool)
+						0 (>L:heliSAS_VRT_isActive, bool)	
+					}
+				} els{
+					0 (>L:heliSAS_controls_fcpVRT, bool)
+					0 (>L:heliSAS_VRT_isArmed, bool)
+					0 (>L:heliSAS_VRT_isActive, bool)				
+				}
+			} els{
+				0 (>L:heliSAS_controls_fcpVRT, bool)
+				0 (>L:heliSAS_VRT_isArmed, bool)
+				0 (>L:heliSAS_VRT_isActive, bool)				
+			}
+		} els{
+			0 (>L:heliSAS_controls_fcpVRT, bool) 
+			0 (>L:heliSAS_VRT_isArmed, bool)
+			0 (>L:heliSAS_VRT_isActive, bool)
+		}
+
+		
+
+		(L:heliSAS_controls_hatFWD, bool) if{
+			(L:heliSAS_fcpSASButton, bool) if{		
+				(L:heliSAS_cmdPitchAtt, degree) 0.125 + (>L:heliSAS_cmdPitchAtt, degree)
+				0 (>L:heliSAS_controls_hatFWD, bool)
+			}
+		}
+
+		(L:heliSAS_controls_hatAFT, bool) if{
+			(L:heliSAS_fcpSASButton, bool) if{		
+				(L:heliSAS_cmdPitchAtt, degree) 0.125 - (>L:heliSAS_cmdPitchAtt, degree)
+				0 (>L:heliSAS_controls_hatAFT, bool)
+			}	
+		}
+
+		(L:heliSAS_controls_hatRIGHT, bool) if{	
+			(L:heliSAS_fcpSASButton, bool) if{		
+				(L:heliSAS_cmdRollAtt, degree) 0.25 - (>L:heliSAS_cmdRollAtt, degree)
+				0 (>L:heliSAS_controls_hatRIGHT, bool)
+			}
+		}		
+		
+		(L:heliSAS_controls_hatLEFT, bool) if{
+			(L:heliSAS_fcpSASButton, bool) if{
+				(L:heliSAS_cmdRollAtt, degree) 0.25 + (>L:heliSAS_cmdRollAtt, degree)
+				0 (>L:heliSAS_controls_hatLEFT, bool)
+			}			
+		}
+		
+    </UPDATE_CODE>
+</UseTemplate>
+</Component>
+
+
+
+
+<!--HELISAS PANEL-->
+
+    <Component ID="heliSAS_LED_SAS" Node="HeliSAS_LED_SAS">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+          (L:heliSAS_controls_fcpSAS, bool)
+		</EMISSIVE_CODE>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_SAS">
+      <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_NAME>heliSAS_Button_SAS_Anim</ANIM_NAME>
+        <ANIM_CODE>(L:heliSAS,bool) 20 *</ANIM_CODE>
+        <ANIM_LENGTH>20</ANIM_LENGTH>
+        <ANIM_LAG >200</ANIM_LAG >
+        <NODE_ID>sk_button_horn_test</NODE_ID>
+        <CAMERA_TITLE>Main Panel</CAMERA_TITLE>
+        <WWISE_EVENT></WWISE_EVENT>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_SAS_mouse" Node="heliSAS_Button_SAS">
+      <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Leave_Code">
+        <HIGHLIGHT_NODE_ID>heliSAS_Button_SAS</HIGHLIGHT_NODE_ID>
+        <TOOLTIPID>TT:INTERACTIONOBJ.BUTTON_HORN_TEST</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+			(L:heliSAS_controls_fcpSAS, bool) ! (>L:heliSAS_controls_fcpSAS, bool)
+			1 (>L:heliSAS_SASsw,bool)
+			(L:buttonSound,number) ++ (>L:buttonSound,number)
+        </LEFT_SINGLE_CODE>
+        <LEFT_LEAVE_CODE>
+          0 (>L:heliSAS_SASsw,bool)
+        </LEFT_LEAVE_CODE>
+      </UseTemplate>
+    </Component>
+
+    <Component ID="heliSAS_LED_HDG" Node="heliSAS_LED_HDG">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+			(L:heliSAS_controls_fcpHDG, bool)
+		</EMISSIVE_CODE>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_LED_HDG_VIS" Node="heliSAS_LED_HDG">
+      <Visibility>
+        <Parameter>
+        	<Code>
+				(L:heliSAS_HDG_isActive, bool) 
+        	</Code>
+        </Parameter>
+      </Visibility>
+    </Component>	
+    <Component ID="heliSAS_Button_HDG">
+      <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_NAME>heliSAS_Button_HDG_Anim</ANIM_NAME>
+        <ANIM_CODE>(L:heliSAS_HDG,bool) 20 *</ANIM_CODE>
+        <ANIM_LENGTH>20</ANIM_LENGTH>
+        <ANIM_LAG >200</ANIM_LAG >
+        <NODE_ID>sk_button_horn_test</NODE_ID>
+        <CAMERA_TITLE>Main Panel</CAMERA_TITLE>
+        <WWISE_EVENT></WWISE_EVENT>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_HDG_mouse" Node="heliSAS_Button_HDG">
+      <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Leave_Code">
+        <HIGHLIGHT_NODE_ID>heliSAS_Button_HDG</HIGHLIGHT_NODE_ID>
+        <TOOLTIPID>TT:INTERACTIONOBJ.BUTTON_HORN_TEST</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+			(L:heliSAS_controls_fcpHDG, bool) ! (>L:heliSAS_controls_fcpHDG, bool)
+			1 (>L:heliSAS_HDG,bool)
+			(L:buttonSound,number) ++ (>L:buttonSound,number)
+        </LEFT_SINGLE_CODE>
+        <LEFT_LEAVE_CODE>
+          0 (>L:heliSAS_HDG,bool)
+        </LEFT_LEAVE_CODE>
+      </UseTemplate>
+    </Component>
+
+
+    <Component ID="heliSAS_LED_NAV" Node="heliSAS_LED_NAV">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+			(L:heliSAS_NAV_isActive, bool) 1 ==
+		</EMISSIVE_CODE>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_LED_NAV_VIS" Node="heliSAS_LED_NAV">
+      <Visibility>
+        <Parameter>
+        	<Code>
+				(L:heliSAS_NAV_isArmed, bool) 1 ==
+        	</Code>
+        </Parameter>
+      </Visibility>
+    </Component>	
+    <Component ID="heliSAS_Button_NAV">
+      <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_NAME>heliSAS_Button_NAV_Anim</ANIM_NAME>
+        <ANIM_CODE>(L:heliSAS_NAV,bool) 20 *</ANIM_CODE>
+        <ANIM_LENGTH>20</ANIM_LENGTH>
+        <ANIM_LAG >200</ANIM_LAG >
+        <NODE_ID>sk_button_horn_test</NODE_ID>
+        <CAMERA_TITLE>Main Panel</CAMERA_TITLE>
+        <WWISE_EVENT></WWISE_EVENT>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_NAV_mouse" Node="heliSAS_Button_NAV">
+      <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Leave_Code">
+        <HIGHLIGHT_NODE_ID>heliSAS_Button_NAV</HIGHLIGHT_NODE_ID>
+        <TOOLTIPID>TT:INTERACTIONOBJ.BUTTON_HORN_TEST</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+			(L:heliSAS_controls_fcpNAV, bool) ! (>L:heliSAS_controls_fcpNAV, bool)
+			1 (>L:heliSAS_NAV,bool)
+			(L:buttonSound,number) ++ (>L:buttonSound,number)
+        </LEFT_SINGLE_CODE>
+        <LEFT_LEAVE_CODE>
+          0 (>L:heliSAS_NAV,bool)
+        </LEFT_LEAVE_CODE>
+      </UseTemplate>
+    </Component>
+
+    <Component ID="heliSAS_LED_SPD" Node="heliSAS_LED_SPD">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+          (L:heliSAS_controls_fcpSPD, bool)
+		    </EMISSIVE_CODE>
+      </UseTemplate>
+    </Component>
+	<Component ID="heliSAS_LED_SPD_VIS" Node="heliSAS_LED_SPD">
+      <Visibility>
+        <Parameter>
+        	<Code>
+				(L:heliSAS_SPD_isActive, bool) 1 ==
+        	</Code>
+        </Parameter>
+      </Visibility>
+    </Component>	
+    <Component ID="heliSAS_Button_SPD">
+      <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_NAME>heliSAS_Button_SPD_Anim</ANIM_NAME>
+        <ANIM_CODE>(L:heliSAS_SPD,bool) 20 *</ANIM_CODE>
+        <ANIM_LENGTH>20</ANIM_LENGTH>
+        <ANIM_LAG >200</ANIM_LAG >
+        <NODE_ID>sk_button_horn_test</NODE_ID>
+        <CAMERA_TITLE>Main Panel</CAMERA_TITLE>
+        <WWISE_EVENT></WWISE_EVENT>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_SPD_mouse" Node="heliSAS_Button_SPD">
+      <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Leave_Code">
+        <HIGHLIGHT_NODE_ID>heliSPD_Button_SPD</HIGHLIGHT_NODE_ID>
+        <TOOLTIPID>TT:INTERACTIONOBJ.BUTTON_HORN_TEST</TOOLTIPID>
+        <LEFT_SINGLE_CODE>	
+				(L:heliSAS_controls_fcpSPD, bool) ! (>L:heliSAS_controls_fcpSPD, bool)			
+				1 (>L:heliSAS_SPD,bool)
+				(L:buttonSound,number) ++ (>L:buttonSound,number)
+        </LEFT_SINGLE_CODE>
+        <LEFT_LEAVE_CODE>
+          0 (>L:heliSAS_SPD,bool)
+        </LEFT_LEAVE_CODE>
+      </UseTemplate>
+    </Component>
+
+    <Component ID="heliSAS_LED_ALT" Node="heliSAS_LED_ALT">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+          (L:heliSAS_controls_fcpALT, bool)
+		</EMISSIVE_CODE>
+      </UseTemplate>
+    </Component>
+	<Component ID="heliSAS_LED_ALT_VIS" Node="heliSAS_LED_ALT">
+      <Visibility>
+        <Parameter>
+        	<Code>
+				(L:heliSAS_ALT_isActive, bool) 1 ==
+        	</Code>
+        </Parameter>
+      </Visibility>
+    </Component>	
+    <Component ID="heliSAS_Button_ALT">
+      <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_NAME>heliSAS_Button_ALT_Anim</ANIM_NAME>
+        <ANIM_CODE>(L:heliSAS_ALT,bool) 20 *</ANIM_CODE>
+        <ANIM_LENGTH>20</ANIM_LENGTH>
+        <ANIM_LAG >200</ANIM_LAG >
+        <NODE_ID>sk_button_horn_test</NODE_ID>
+        <CAMERA_TITLE>Main Panel</CAMERA_TITLE>
+        <WWISE_EVENT></WWISE_EVENT>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_ALT_mouse" Node="heliSAS_Button_ALT">
+      <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Leave_Code">
+        <HIGHLIGHT_NODE_ID>heliSAS_Button_ALT</HIGHLIGHT_NODE_ID>
+        <TOOLTIPID>TT:INTERACTIONOBJ.BUTTON_HORN_TEST</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+				(L:heliSAS_controls_fcpALT, bool) ! (>L:heliSAS_controls_fcpALT, bool)		
+				1 (>L:heliSAS_ALT,bool)
+				(L:buttonSound,number) ++ (>L:buttonSound,number)					  
+        </LEFT_SINGLE_CODE>
+        <LEFT_LEAVE_CODE>
+          0 (>L:heliSAS_ALT,bool)
+        </LEFT_LEAVE_CODE>
+      </UseTemplate>
+    </Component>
+
+
+    <Component ID="heliSAS_LED_VRT" Node="heliSAS_LED_VRT">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+          (L:heliSAS_VRT_isActive, bool) 1 ==
+		</EMISSIVE_CODE>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_LED_VRT_VIS" Node="heliSAS_LED_VRT">
+      <Visibility>
+        <Parameter>
+        	<Code>
+				(L:heliSAS_VRT_isArmed, bool) 1 ==
+        	</Code>
+        </Parameter>
+      </Visibility>
+    </Component>	
+    <Component ID="heliSAS_Button_VRT">
+      <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_NAME>heliSAS_Button_VRT_Anim</ANIM_NAME>
+        <ANIM_CODE>(L:heliSAS_VRT,bool) 20 *</ANIM_CODE>
+        <ANIM_LENGTH>20</ANIM_LENGTH>
+        <ANIM_LAG >200</ANIM_LAG >
+        <NODE_ID>sk_button_horn_test</NODE_ID>
+        <CAMERA_TITLE>Main Panel</CAMERA_TITLE>
+        <WWISE_EVENT></WWISE_EVENT>
+      </UseTemplate>
+    </Component>
+    <Component ID="heliSAS_Button_VRT_mouse" Node="heliSAS_Button_VRT">
+      <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Leave_Code">
+        <HIGHLIGHT_NODE_ID>heliSAS_Button_VRT</HIGHLIGHT_NODE_ID>
+        <TOOLTIPID>TT:INTERACTIONOBJ.BUTTON_HORN_TEST</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+				(L:heliSAS_controls_fcpVRT, bool) ! (>L:heliSAS_controls_fcpVRT, bool)
+				1 (>L:heliSAS_VRT, bool)
+				(L:buttonSound,number) ++ (>L:buttonSound,number)
+        </LEFT_SINGLE_CODE>
+        <LEFT_LEAVE_CODE>
+          0 (>L:heliSAS_VRT, bool)
+        </LEFT_LEAVE_CODE>
+      </UseTemplate>
+    </Component>
+</Template>
+</ModelBehaviors>

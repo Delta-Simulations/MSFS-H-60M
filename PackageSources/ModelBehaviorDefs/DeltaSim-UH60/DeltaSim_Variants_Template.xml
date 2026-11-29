@@ -31,6 +31,7 @@
             <UES_INSTALLED>1</UES_INSTALLED>
             <HH60M_Fuse_Mods_INSTALLED>0</HH60M_Fuse_Mods_INSTALLED>
             <Helitank_INSTALLED>0</Helitank_INSTALLED>
+            <CIRCM_INSTALLED>1</CIRCM_INSTALLED>
         </DefaultTemplateParameters>
 
         <Component ID="Parts_LIVERY_CHECKER">
@@ -90,20 +91,6 @@
             <NODE>ModelPart_AVNCS_Bay_Default</NODE>
         </UseTemplate>
 
-        <!-- MH60M DAP Parts -->
-        <Component ID="MH60M_DAP_parts">
-            <UseTemplate Name="Generic_Visibility_DELTASIM">
-                <VISIBILITY_CODE>#DAP_PYLONS_INSTALLED#</VISIBILITY_CODE>
-                <NODE>DAP_BASE</NODE>
-            </UseTemplate>
-            <UseTemplate Name="Generic_Visibility_DELTASIM">
-                <VISIBILITY_CODE>#DAP_PYLONS_INSTALLED# !</VISIBILITY_CODE>
-                <NODE>Stub_Pylon</NODE>
-            </UseTemplate>
-
-        </Component>
-
-
         <Component ID="HH60M_parts">
             <!-- HH60M Flir -->
             <UseTemplate Name="Generic_Visibility_DELTASIM">
@@ -136,20 +123,48 @@
                 <VISIBILITY_CODE>#HH60M_Fuse_Mods_INSTALLED# !</VISIBILITY_CODE>
                 <NODE>Railings_GunnerDoors</NODE>
             </UseTemplate>
-
-
         </Component>
+
+        
         <!-- Stock Tail antennas, hidden in HH60W -->
         <UseTemplate Name="Generic_Visibility_DELTASIM">
             <VISIBILITY_CODE>#Stock_Tail_Antenna_INSTALLED#</VISIBILITY_CODE>
             <NODE>Stock_Tail_Antenna</NODE>
         </UseTemplate>
 
-        <!-- MH-60M / 160th sensors, parts -->
+        <!-- Stock Tail antenna base, hidden in MH60M -->
         <UseTemplate Name="Generic_Visibility_DELTASIM">
-            <VISIBILITY_CODE>#MH60M_Parts_INSTALLED#</VISIBILITY_CODE>
-            <NODE>MH60M_Parts</NODE>
+            <VISIBILITY_CODE>#MH60M_Parts_INSTALLED# !</VISIBILITY_CODE>
+            <NODE>Base_Rear_Antenna</NODE>
         </UseTemplate>
+
+        <!-- MH60M DAP Parts -->
+        <Component ID="MH60M_DAP_parts">
+            <UseTemplate Name="Generic_Visibility_DELTASIM">
+                <VISIBILITY_CODE>#DAP_PYLONS_INSTALLED#</VISIBILITY_CODE>
+                <NODE>DAP_BASE</NODE>
+            </UseTemplate>
+            <UseTemplate Name="Generic_Visibility_DELTASIM">
+                <VISIBILITY_CODE>#DAP_PYLONS_INSTALLED# !</VISIBILITY_CODE>
+                <NODE>Stub_Pylon</NODE>
+            </UseTemplate>
+            <UseTemplate Name="Generic_Visibility_DELTASIM">
+                <VISIBILITY_CODE>
+                    #MH60M_Parts_INSTALLED#
+                    #DAP_PYLONS_INSTALLED# ! and
+                </VISIBILITY_CODE>
+                <NODE>NormalPylonStubs_MH60M</NODE>
+            </UseTemplate>
+        </Component>
+        
+        <!-- MH-60M / 160th sensors, parts -->
+         <Component ID="MH60M_Variant_Parts">
+            <UseTemplate Name="Generic_Visibility_DELTASIM">
+                <VISIBILITY_CODE>#MH60M_Parts_INSTALLED#</VISIBILITY_CODE>
+                <NODE>MH60M_Parts</NODE>
+            </UseTemplate>
+        </Component>
+
         <!-- MINIGUN FLAME RING -->
         <UseTemplate Name="Generic_Visibility_DELTASIM">
             <VISIBILITY_CODE>
@@ -163,6 +178,7 @@
             </VISIBILITY_CODE>
             <NODE>GunFiring_Flame_2</NODE>
         </UseTemplate>
+
         <!-- Hoist Installed? -->
         <UseTemplate Name="Generic_Visibility_DELTASIM">
             <VISIBILITY_CODE>#Hoist_INSTALLED#</VISIBILITY_CODE>
@@ -182,6 +198,15 @@
             <UseTemplate Name="Generic_Visibility_DELTASIM">
                 <VISIBILITY_CODE>#Tail_CM_INSTALLED#</VISIBILITY_CODE>
                 <NODE>Nose_Heat_MWS</NODE>
+            </UseTemplate>
+        </Component>
+
+
+        <!-- CIRCM Installed? -->
+        <Component ID="CIRCM_Mounted">
+            <UseTemplate Name="Generic_Visibility_DELTASIM">
+                <VISIBILITY_CODE>#CIRCM_INSTALLED#</VISIBILITY_CODE>
+                <NODE>CIRCM_Mount</NODE>
             </UseTemplate>
         </Component>
 

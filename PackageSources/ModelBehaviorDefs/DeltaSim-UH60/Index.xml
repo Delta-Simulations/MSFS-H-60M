@@ -7,4 +7,5 @@
 	<Include RelativeFile="DeltaSim_Lighting_Template.xml"/>
 	<Include RelativeFile="DeltaSim_FX_Template.xml"/>
 	<Include RelativeFile="DeltaSim_Anim_Template.xml"/>
+	<!-- <Include RelativeFile="DeltaSim_Autopilot.xml"/> -->
 </ModelBehaviors>

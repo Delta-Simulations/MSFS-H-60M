@@ -20,6 +20,12 @@
  if they have the livery installed they should see the updated model
 
  This livery is set up for a UH-60M with the HIRSS, a hoist, and no countermeasures
+
+ If possible, if an existing model installed with the aircraft has the same model parts as your livery,
+ PLEASE just reference the existing aircraft instead of creating a new config. That will guarantee future updates will 
+ not break your livery config!
+
+ If you have any more questions, please reach out on our Discord
 -->
 <Component ID="Variant_Configuration">
       <UseTemplate Name = "DELTASIM_Variants_Template"> 
@@ -42,7 +48,7 @@
         <Fuel_Probe_INSTALLED>            0     </Fuel_Probe_INSTALLED>      
         <!-- FrontGear Chaff/Flare bucket Installed? Used on HH-60W -->            
         <MLG_CM_INSTALLED>                0     </MLG_CM_INSTALLED>      
-        <!-- Top X-band Antennas Installed? On MH-60M and HRT-->            
+        <!-- Top X-shaped Antennas Installed? On MH-60M and HRT-->            
         <FM_ANTENNA_INSTALLED>            0     </FM_ANTENNA_INSTALLED>  
         <!-- Base Missile Warning Sensors Installed? 0 = for MH-60M, Any civ liveries -->                
         <Stock_MWS_INSTALLED>             0     </Stock_MWS_INSTALLED>        
@@ -60,7 +66,9 @@
         <!-- MH60M DAP Pylons -->      
         <DAP_PYLONS_INSTALLED>            0     </DAP_PYLONS_INSTALLED>   
         <!-- Gunner Window Plugs 0 = stock 1 = plugged (For HH-60M) -->
-        <DAP_PYLONS_INSTALLED>            0     </DAP_PYLONS_INSTALLED>     
+        <HH60M_Fuse_Mods_INSTALLED>            0     </HH60M_Fuse_Mods_INSTALLED>  
+        <!-- Helitak installed on the aircraft? 1 = installed. -->
+        <Helitank_INSTALLED>            0     </Helitank_INSTALLED>     
       </UseTemplate>
 </Component>
 </Behaviors>

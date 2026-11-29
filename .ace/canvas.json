@@ -1,11 +1,11 @@
 {
     "elements": [
         {
-            "__uuid": "69d8550a-d5ea-4c61-bb2b-f5d70e42b21b",
+            "__uuid": "27219ed7-7fe7-4ef1-9e1b-5aaed9184764",
             "__kind": "instrument",
             "dataKind": "bundled",
-            "title": "EFB",
-            "instrumentName": "EFB",
+            "title": "PFD",
+            "instrumentName": "PFD",
             "position": {
                 "x": 0,
                 "y": 0

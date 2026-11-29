@@ -35,8 +35,6 @@
         <Bubble_Window_INSTALLED>         0     </Bubble_Window_INSTALLED>
         <!-- UES or HIRSS Installed? -->          
         <UES_INSTALLED>         0     </UES_INSTALLED>
-
-
         <!-- Specific variant parts -->
         <!-- MH-60M / 160th sensors, parts -->
         <MH60M_Parts_INSTALLED>           0     </MH60M_Parts_INSTALLED> 
@@ -47,7 +45,9 @@
         <!-- MH60M DAP Pylons -->      
         <DAP_PYLONS_INSTALLED>            0     </DAP_PYLONS_INSTALLED>      
         <!-- Helitak Installed -->      
-        <Helitank_INSTALLED>            1     </Helitank_INSTALLED>        
+        <Helitank_INSTALLED>            1     </Helitank_INSTALLED>   
+        
+        <CIRCM_INSTALLED>                0      </CIRCM_INSTALLED>
       </UseTemplate>
 </Component>
 </Behaviors>
