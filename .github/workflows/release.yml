@@ -1,3 +1,4 @@
+
 name: Build and Publish Release
 
 on:
@@ -20,10 +21,24 @@ jobs:
           sparse-checkout: |
             Packages/
           sparse-checkout-cone-mode: false
-          fetch-depth: 1
+          fetch-depth: 0
           filter: blob:none
 
-      - name: Compress folder
+      - name: Generate changelog
+        run: |
+          echo "## What's Changed" > release-notes.md
+
+          if PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match 'V*' "${GITHUB_SHA}^" 2>/dev/null); then
+            echo "Changes since **${PREVIOUS_TAG}**:" >> release-notes.md
+            git log --pretty=format:'- %s%n%b' "${PREVIOUS_TAG}..${GITHUB_SHA}" >> release-notes.md
+          else
+            echo "Initial release changelog:" >> release-notes.md
+            git log --pretty=format:'- %s%n%b' "${GITHUB_SHA}" >> release-notes.md
+          fi
+
+          echo "" >> release-notes.md
+
+      - name: Compress Packages
         run: |
           cd Packages
           zip -r ../deltasimulations-uh60.zip .
@@ -33,5 +48,5 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: Release ${{ github.ref_name }}
+          body_path: release-notes.md
           files: deltasimulations-uh60.zip
-          generate_release_notes: true
