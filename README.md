@@ -89,20 +89,17 @@ We have two mainline versions: stable and development. The stable version is a '
 
  
 ## Contributors
-- RiverX and the Hatchet Team - MFOS Model, DAP Weapons, Cockpit Seats
+- RiverX and the Hatchet Team - MFOS, DAP Weapons, Cockpit Seats
 - xovolovo - GAU-21 Model
 - [GHQST](https://flightsim.to/profile/GHQST) - Helitak model
 - Rohr3D - HIRSS Model
-- Thank you to Dano, Nace, Venom, Kenny, cpt_airwolf, and the rest of the MSFS Development community for their assistance over these years. Without them, this project could never have continued.
+- Thank you to Dano, Nace, Venom, Kenny, cpt_airwolf, and the rest of the MSFS Development community for their assistance over these years.
 
 ## License
 
-  
+**Original 3D assets are proprietary. Redistribution, reproduction, modification, or reuse without prior written permission is prohibited.**
 
 Original source code assets present in this repository are licensed under the GNU GPLv3.
-
-Original 3D assets are licensed under CC BY-NC 4.0.
-
   
 
 Microsoft Flight Simulator © Microsoft Corporation. The Delta Simulations H-60M was created under Microsoft's "Game Content Usage Rules" using assets from Microsoft Flight Simulator, and it is not endorsed by or affiliated with Microsoft.
