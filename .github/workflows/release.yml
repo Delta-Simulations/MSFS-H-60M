@@ -1,4 +1,3 @@
-
 name: Build and Publish Release
 
 on:
@@ -24,19 +23,43 @@ jobs:
           fetch-depth: 0
           filter: blob:none
 
+
       - name: Generate changelog
         run: |
-          echo "## What's Changed" > release-notes.md
-
           if PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match 'V*' "${GITHUB_SHA}^" 2>/dev/null); then
-            echo "Changes since **${PREVIOUS_TAG}**:" >> release-notes.md
-            git log --pretty=format:'- %s%n%b' "${PREVIOUS_TAG}..${GITHUB_SHA}" >> release-notes.md
+            RANGE="${PREVIOUS_TAG}..${GITHUB_SHA}"
           else
-            echo "Initial release changelog:" >> release-notes.md
-            git log --pretty=format:'- %s%n%b' "${GITHUB_SHA}" >> release-notes.md
+            RANGE="${GITHUB_SHA}"
           fi
 
-          echo "" >> release-notes.md
+          export CHANGE_RANGE="$RANGE"
+
+          python3 <<'PY'
+          import subprocess
+          import os
+
+          commits = subprocess.check_output(
+              ["git", "log", "--no-merges",
+               "--format=%b%x1e", os.environ["CHANGE_RANGE"]],
+              text=True
+          )
+
+          lines = ["## What's Changed", ""]
+
+          for commit in commits.split("\x1e"):
+              description = commit.strip()
+
+              if not description:
+                  continue
+
+              for line in description.splitlines():
+                  line = line.strip()
+                  if line:
+                      lines.append(f"- {line}")
+
+          with open("release-notes.md", "w") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
 
       - name: Compress Packages
         run: |
