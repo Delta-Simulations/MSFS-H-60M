@@ -328,7 +328,7 @@
           <UseTemplate Name="ASOBO_GT_Switch_3States">
             <ANIM_NAME>Switch_Nav_Pwr</ANIM_NAME>
             <NODE_ID>Switch_Nav_Pwr</NODE_ID>
-            <DEFAULT_POS>0</DEFAULT_POS>
+            <DEFAULT_POS>2</DEFAULT_POS>
             <SWITCH_POSITION_TYPE>L</SWITCH_POSITION_TYPE>
             <SWITCH_POSITION_VAR>H60_Nav_PWR</SWITCH_POSITION_VAR>
             <SWITCH_DIRECTION>Vertical</SWITCH_DIRECTION>
@@ -626,8 +626,6 @@
 
         <UseTemplate Name="Switch_3PosMomentary_DELTASIM">
           <NODE_ID>Switch_EXT_PWR</NODE_ID>
-          <TEST_NODE>Click_EXTPWR_TST</TEST_NODE>
-          <NORM_NODE>Click_EXTPWR</NORM_NODE>
           <TOOLTIPID_NORM>EXT PWR</TOOLTIPID_NORM>
         </UseTemplate>
         <UseTemplate Name="Switch_3PosMomentary_DELTASIM">
@@ -977,6 +975,7 @@
             (L:H60_SYS_EGI2, bool) ! (&gt;L:H60_SYS_EGI2, bool)
           </INTERACT_CODE>
         </UseTemplate>
+
         <UseTemplate Name="GENERIC_Toggle_Switch_Template">
           <ANIM>(L:H60_CARGO_HOOK_ARMED, bool) 100 *</ANIM>
           <NODE_ID>Switch_Cargohook_Arm</NODE_ID>
@@ -1119,13 +1118,13 @@
           <NODE_ID>Korry_Batt_Good</NODE_ID>
           <ELEC_PWR>1</ELEC_PWR>
           <TRUECODE>
-            (L:H60_Switch_BATT1) -1 ==
+            (L:H60_Switch_BATT1) 0 ==
             (A:ELECTRICAL BATTERY VOLTAGE:1, volts) 20.5 &gt; and
 
-            (L:H60_Switch_BATT2) -1 ==
+            (L:H60_Switch_BATT2) 0 ==
             (A:ELECTRICAL BATTERY VOLTAGE:2, volts) 20.5 &gt; and
 
-            (L:H60_Switch_BATT_STBY) -1 ==
+            (L:H60_Switch_BATT_STBY) 0 ==
             (A:ELECTRICAL BATTERY VOLTAGE:3, volts) 20.5 &gt; and
             or or
           </TRUECODE>
@@ -1134,11 +1133,11 @@
           <NODE_ID>Korry_Batt_Low</NODE_ID>
           <ELEC_PWR>1</ELEC_PWR>
           <TRUECODE>
-            (L:H60_Switch_BATT1) -1 ==
+            (L:H60_Switch_BATT1) 0 ==
             (A:ELECTRICAL BATTERY VOLTAGE:1, volts) 20.5 &lt; and
-            (L:H60_Switch_BATT2) -1 ==
+            (L:H60_Switch_BATT2) 0 ==
             (A:ELECTRICAL BATTERY VOLTAGE:2, volts) 20.5 &lt; and
-            (L:H60_Switch_BATT_STBY) -1 ==
+            (L:H60_Switch_BATT_STBY) 0 ==
             (A:ELECTRICAL BATTERY VOLTAGE:3, volts) 20.5 &lt; and or or
           </TRUECODE>
         </UseTemplate>

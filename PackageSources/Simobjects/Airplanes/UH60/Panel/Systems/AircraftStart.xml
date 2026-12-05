@@ -59,7 +59,14 @@ if{
     1 (>L:H60_AFCS_SAS2)
     1 (>L:H60_AFCS_FPS)
     1 (>L:H60_AFCS_TRIM)
+    2 (>L:H60_Switch_BATT1)
+    2 (>L:H60_Switch_BATT2)
+    2 (>L:H60_Switch_BATT_STBY)
 
+    1 (>L:H60_Switch_EXT_PWR)
+    2 (>L:H60_Switch_GEN_APU)
+    2 (>L:H60_Switch_GEN_ENG1)
+    2 (>L:H60_Switch_GEN_ENG2)
 
     0 (>L:H60_CFG_FLIGHT)
 }

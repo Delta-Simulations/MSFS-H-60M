@@ -40,48 +40,6 @@
         </Component>
     </Template>
 
-<Template Name="Switch_3PosMomentary_DELTASIM">
-    <DefaultTemplateParameters>
-        <TOOLTIPID_NORM>TOGGLE</TOOLTIPID_NORM>
-        <POST_CODE></POST_CODE>
-    </DefaultTemplateParameters>
-    <Component ID="#NODE_ID#" Node="#NODE_ID#">
-        <Component ID="#TEST_NODE#" Node="#TEST_NODE#">
-            <UseTemplate Name="ASOBO_GT_MouseRect">
-                <TOOLTIPID>#TOOLTIPID_NORM#</TOOLTIPID>
-                <CURSOR>UpArrow</CURSOR>
-                <MOUSEFLAGS_DEFAULT_IM>LeftSingle+LeftRelease</MOUSEFLAGS_DEFAULT_IM>
-                <CALLBACKCODE_DEFAULT_IM>
-                    (M:Event) 'LeftSingle' scmi 0 == if{
-                    -1 (&gt;L:H60_#NODE_ID#)
-                    }
-                    (M:Event) 'LeftRelease' scmi 0 == if{
-                    0 (&gt;L:H60_#NODE_ID#)
-                    }
-                </CALLBACKCODE_DEFAULT_IM>
-            </UseTemplate>
-        </Component>
-        <Component ID="#NORM_NODE#" Node="#NORM_NODE#">
-            <UseTemplate Name="ASOBO_GT_Interaction_LeftSingle_Code">
-                <TOOLTIPID>#TOOLTIPID_NORM#</TOOLTIPID>
-                <CURSOR>DownArrow</CURSOR>
-                <LEFT_SINGLE_CODE>
-                    1 (&gt;L:H60_#NODE_ID#)
-                    #POST_CODE#
-                </LEFT_SINGLE_CODE>
-                <EVENTID />
-            </UseTemplate>
-        </Component>
-        <UseTemplate Name="ASOBO_GT_Anim">
-            <ANIM_NAME>#NODE_ID#</ANIM_NAME>
-            <ANIM_CODE>(L:H60_#NODE_ID#) -50 * 50 +</ANIM_CODE>
-            <ANIM_LENGTH>100</ANIM_LENGTH>
-            <ANIM_LAG>200</ANIM_LAG>
-        </UseTemplate>
-    </Component>
-</Template>
-
-
 <Template Name="GENERIC_Toggle_Switch_Template">
     <DefaultTemplateParameters>
         <ANIM_LENGTH>100</ANIM_LENGTH>
@@ -95,8 +53,6 @@
 		<ANIM_LAG>200</ANIM_LAG>			
         <WWISE_EVENT_1>Cpit_Switch_Generic</WWISE_EVENT_1>
         <WWISE_EVENT_2>Cpit_Switch_Generic</WWISE_EVENT_2>
-        
-        
     </DefaultTemplateParameters>
 
     <Component ID="#NODE_ID#" Node="#NODE_ID#">
@@ -234,49 +190,37 @@
       </Component>
 </Template>
 
-<Template Name="Deltasim_THREEPOS_ONEMOMMAX">
-        <!-- From JT/Aero - DC10 3Pos momentery switch -->
-    <Component ID="#ANIM_IDENT#" Node="#ANIM_IDENT#">
-        <UseTemplate Name="ASOBO_GT_Anim_Code">
-            <ANIM_NAME>#ANIM_IDENT#</ANIM_NAME>
-            <ANIM_LENGTH>2</ANIM_LENGTH>
-            <ANIM_CODE>
-                (L:H60_#ANIM_IDENT#, number)
-            </ANIM_CODE>
-            <ANIM_LAG>5</ANIM_LAG>
-        </UseTemplate>
-        <UseTemplate Name="ASOBO_GT_MouseRect">
-            <WWISE_EVENT>Cpit_Switch_Generic</WWISE_EVENT>
+<Template Name="Switch_3PosMomentary_DELTASIM">
+    <!-- 3-pos switch: 0 = momentary down (springs back to 1), 1 = center, 2 = latched up -->
+    <!-- Required: NODE_ID, TOOLTIP.  Optional: ANIMTIP_0/1/2, MOM_TIME, DEFAULT_POS, WWISE_EVENT -->
+    <DefaultTemplateParameters>
+        <DEFAULT_POS>1</DEFAULT_POS>
+        <MOM_TIME>0.01</MOM_TIME>
+        <WWISE_EVENT>Cpit_Switch_Generic</WWISE_EVENT>
+    </DefaultTemplateParameters>
+
+    <Component ID="#NODE_ID#" Node="#NODE_ID#">
+        <UseTemplate Name="ASOBO_GT_Switch_3States">
+            <ANIM_NAME>#NODE_ID#</ANIM_NAME>
+            <NODE_ID>#NODE_ID#</NODE_ID>
+            <DEFAULT_POS>#DEFAULT_POS#</DEFAULT_POS>
+            <SWITCH_POSITION_TYPE>L</SWITCH_POSITION_TYPE>
+            <SWITCH_POSITION_VAR>H60_#NODE_ID#</SWITCH_POSITION_VAR>
+            <SWITCH_DIRECTION>Vertical</SWITCH_DIRECTION>
             <TOOLTIPID>#TOOLTIP#</TOOLTIPID>
-            <MOUSEFLAGS>LeftSingle+Move+LeftRelease+RightRelease+MiddleSingle+WheelUp+WheelDown</MOUSEFLAGS>
-            <UPARROW>UpArrow</UPARROW>
-            <DOWNARROW>DownArrow</DOWNARROW>
-            <CALLBACKCODE>
-                (M:Event) 'LeftSingle' scmp 0 ==
-                if{
-                (L:H60_#ANIM_IDENT#, number) 2 ==
-                if{
-                (M:RelativeY) 0 &gt;
+            <WWISE_EVENT>#WWISE_EVENT#</WWISE_EVENT>
 
-
-                if{
-                (L:H60_#ANIM_IDENT#, number) ++ 2 min (&gt;L:H60_#ANIM_IDENT#, number) 1 (>W:Cpit_Switch_Generic)
-                }
-
-                els{ (L:H60_#ANIM_IDENT#, number) -- 0 max (&gt;L:H60_#ANIM_IDENT#, number) }
-                }
-
-
-
-                els{
-                (M:RelativeY) 0 &gt;
-                if{ (L:H60_#ANIM_IDENT#, number) ++ 2 min (&gt;L:H60_#ANIM_IDENT#, number) }
-                els{ (L:H60_#ANIM_IDENT#, number) -- 0 max (&gt;L:H60_#ANIM_IDENT#, number) }
-                }                                
-                }
-                (M:Event) 'LeftRelease' scmp 0 == (L:H60_#ANIM_IDENT#, number) 2 == and if{ 1 (>L:H60_#ANIM_IDENT#, number) 1 (>W:Cpit_Switch_Generic) } 
-            </CALLBACKCODE>
+            <!-- Position 0 is momentary, position 2 stays latched -->
+            <MOMENTARY_SWITCH>True</MOMENTARY_SWITCH>
+            <STATE0_TIMER>#MOM_TIME#</STATE0_TIMER>
+            <STATE_MAX_TIMER>0</STATE_MAX_TIMER>
         </UseTemplate>
-        </Component>
-    </Template>
+    </Component>
+</Template>
+
+
+
+
+
+
 </ModelBehaviors>

@@ -142,7 +142,7 @@ if{
 }
 
 <!-- NAV LIGHT DAY/OFF/NIGHT CNTRL ==========================-->
-(L:H60_Nav_PWR, enum) 0 ==
+(L:H60_Nav_PWR, enum) 2 ==
 if{ 
     100 (&gt;K:LIGHT_POTENTIOMETER_1_SET)
     1 (&gt;K:NAV_LIGHTS_ON)
@@ -154,7 +154,7 @@ if{
     1 (&gt;K:NAV_LIGHTS_OFF)
     2 (&gt;K:NAV_LIGHTS_OFF)
 }
-(L:H60_Nav_PWR, enum) 2 ==
+(L:H60_Nav_PWR, enum) 0 ==
 if{ 
     20 (&gt;K:LIGHT_POTENTIOMETER_1_SET)
     1 (&gt;K:NAV_LIGHTS_ON)

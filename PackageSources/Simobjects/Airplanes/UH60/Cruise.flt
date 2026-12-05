@@ -242,11 +242,8 @@ RudderTrimDisabled=False
 SpoilersArmed=True
 
 [LocalVars.0]
-H60_Switch_BATT_STBY=1
-H60_Switch_BATT1=1
-H60_Switch_BATT2=1
-H60_Switch_GEN_ENG1=1
-H60_Switch_GEN_ENG2=1
+H60_Switch_GEN_ENG1=2
+H60_Switch_GEN_ENG2=2
 H60_OH_PNL_BACKLIGHT=10
 H60_Switch_EXT_PWR=0
 H60_AIR_SOURCE=2

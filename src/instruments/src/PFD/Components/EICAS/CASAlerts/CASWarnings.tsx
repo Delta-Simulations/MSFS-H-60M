@@ -18,7 +18,7 @@ export const CASWarnings: React.FC = () => {
   // SimVars
   const [page_number_warning] = useSimVar('L:H60_EICAS_Page_Warning', 'Enum');
   const [RotorBrake] = useSimVar('L:RotorBrakeActive', 'bool');
-  const [Batt_stby] = useSimVar('L:H60_Switch_BATT_STBY', 'bool');
+  const [Batt_stby] = useSimVar('L:H60_Switch_BATT_STBY', 'enum');
   const [SAS1] = useSimVar('L:H60_AFCS_SAS1', 'bool');
   const [SAS2] = useSimVar('L:H60_AFCS_SAS2', 'bool');
   const [FPS] = useSimVar('L:H60_AFCS_FPS', 'bool');
@@ -41,7 +41,7 @@ export const CASWarnings: React.FC = () => {
     { text: 'SAS OFF', simVar: !SAS1 || !SAS2 || HYD_Leak_Test },
     { text: 'STAB MANUAL MODE', simVar: Stab_Man_Mode },
     { text: 'STAB UNLOCKED', simVar: Stab_Unlocked },
-    { text: 'STBY INST NOT ARMD', simVar: !Batt_stby},
+    { text: 'STBY INST NOT ARMD', simVar: !(Batt_stby == 2) },
     { text: 'TRIM FAIL', simVar: !TRIM },
     { text: 'FD COUPLE FAIL', simVar: !EGI1 || !EGI2 },
     { text: 'FLT DIR FAIL', simVar: !EGI1 || !EGI2 },

@@ -21,7 +21,7 @@ export const CASAdvisory: React.FC = () => {
   const [Eng2_Anti_Ice] = useSimVar('A:ENG ANTI ICE:2', 'bool');
   const [Ext_Pwr_connected] = useSimVar('A:EXTERNAL POWER ON', 'bool');
   const [Xpdr_Stby] = useSimVar('A:TRANSPONDER STATE', 'enum');
-  const [Landing_light] = useSimVar('A:LIGHT LANDING ON', 'bool');
+  const [Landing_light] = useSimVar('A:LIGHT TAXI:1', 'bool');
   const [Park_brake] = useSimVar('A:BRAKE PARKING POSITION', 'bool');
   const [SearchLight] = useSimVar('A:LIGHT LANDING:1', 'bool');
   const [AC_Onground] = useSimVar('A:SIM ON GROUND', 'bool');
@@ -30,9 +30,14 @@ export const CASAdvisory: React.FC = () => {
   const [CargoHookOpen] = useSimVar('L:H60_CARGO_HOOK_OPEN', 'bool');
   const [HYD_Leak_Test] = useSimVar("L:H60_SYS_HYD_Leak_Test_Active", "bool");
 
+  const [AC_Armed] = useSimVar("L:H60_MASTER_ARM", "bool");
 
   // Caution definitions (this can grow easily)
   const advisoryList: CautionType[] = [
+    {
+      text: 'MASTER ARM',
+      simVar: AC_Armed  == 1,
+    },
     {
       text: 'APU ON',
       simVar: APU_ON > 99,

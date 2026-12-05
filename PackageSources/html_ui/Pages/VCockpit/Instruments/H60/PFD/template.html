@@ -9052,15 +9052,19 @@
 	  const [Eng2_Anti_Ice] = useSimVar('A:ENG ANTI ICE:2', 'bool');
 	  const [Ext_Pwr_connected] = useSimVar('A:EXTERNAL POWER ON', 'bool');
 	  const [Xpdr_Stby] = useSimVar('A:TRANSPONDER STATE', 'enum');
-	  const [Landing_light] = useSimVar('A:LIGHT LANDING ON', 'bool');
+	  const [Landing_light] = useSimVar('A:LIGHT TAXI:1', 'bool');
 	  const [Park_brake] = useSimVar('A:BRAKE PARKING POSITION', 'bool');
 	  const [SearchLight] = useSimVar('A:LIGHT LANDING:1', 'bool');
 	  const [AC_Onground] = useSimVar('A:SIM ON GROUND', 'bool');
 	  const [CargoHookArmed] = useSimVar('L:H60_CARGO_HOOK_ARMED', 'bool');
 	  const [CargoHookOpen] = useSimVar('L:H60_CARGO_HOOK_OPEN', 'bool');
-	  const [HYD_Leak_Test] = useSimVar("L:H60_SYS_HYD_Leak_Test_Active", "bool"); // Caution definitions (this can grow easily)
+	  const [HYD_Leak_Test] = useSimVar("L:H60_SYS_HYD_Leak_Test_Active", "bool");
+	  const [AC_Armed] = useSimVar("L:H60_MASTER_ARM", "bool"); // Caution definitions (this can grow easily)
 
 	  const advisoryList = [{
+	    text: 'MASTER ARM',
+	    simVar: AC_Armed == 1
+	  }, {
 	    text: 'APU ON',
 	    simVar: APU_ON > 99
 	  }, {
@@ -9528,7 +9532,7 @@
 	  // SimVars
 	  const [page_number_warning] = useSimVar('L:H60_EICAS_Page_Warning', 'Enum');
 	  const [RotorBrake] = useSimVar('L:RotorBrakeActive', 'bool');
-	  const [Batt_stby] = useSimVar('L:H60_Switch_BATT_STBY', 'bool');
+	  const [Batt_stby] = useSimVar('L:H60_Switch_BATT_STBY', 'enum');
 	  const [SAS1] = useSimVar('L:H60_AFCS_SAS1', 'bool');
 	  const [SAS2] = useSimVar('L:H60_AFCS_SAS2', 'bool');
 	  const [FPS] = useSimVar('L:H60_AFCS_FPS', 'bool');
@@ -9568,7 +9572,7 @@
 	    simVar: Stab_Unlocked
 	  }, {
 	    text: 'STBY INST NOT ARMD',
-	    simVar: !Batt_stby
+	    simVar: !(Batt_stby == 2)
 	  }, {
 	    text: 'TRIM FAIL',
 	    simVar: !TRIM
