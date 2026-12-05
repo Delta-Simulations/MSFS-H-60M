@@ -106,10 +106,18 @@
       <Component ID="Light_60W_Nav" Node="Light_60W_Nav">
         <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
           <EMISSIVE_CODE>
-            (A:LIGHT NAV ON,bool) 1 == if{ 100 } els{ 0 }
+            (A:LIGHT NAV ON,bool) 100 *
           </EMISSIVE_CODE>
         </UseTemplate>
       </Component>
+      <Component ID="DAP_Ext_Lights_Emiss" Node="DAP_Ext_Lights_Emiss">
+        <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+          <EMISSIVE_CODE>
+            (A:LIGHT NAV ON,bool) 100 * 
+          </EMISSIVE_CODE>
+        </UseTemplate>
+      </Component>
+
       <Component ID="nav1" Node="NAV_MAST">
         <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
           <EMISSIVE_CODE>
@@ -206,7 +214,17 @@
       </Component>
 
 
-
+				<UseTemplate name="Generic_Anim_DELTASIM">
+					<ANIM_NAME>240_Recoil</ANIM_NAME>
+					<ANIM_CODE>
+                (A:LIGHT WING:3,bool) 1 ==
+                if{ 
+                (E:ABSOLUTE TIME, second) 0.1 % 100 *
+                } els{ 0 }
+					</ANIM_CODE>
+          <ANIM_WRAP>1</ANIM_WRAP>
+          <ANIM_LENGTH>100</ANIM_LENGTH>
+				</UseTemplate>
 				<UseTemplate name="Generic_Anim_DELTASIM">
 					<ANIM_NAME>Minigun_Spin</ANIM_NAME>
 					<ANIM_CODE>

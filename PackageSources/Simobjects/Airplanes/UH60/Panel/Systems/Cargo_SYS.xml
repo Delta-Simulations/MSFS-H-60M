@@ -4,36 +4,6 @@ Bambi bucket system
 
 Using seperate WASM system to spawn in object
 ************************************************
-(A:SIMULATION TIME, seconds)
-(L:H60_Gun_Trigger_Time, seconds) -
-0.2 >=
-if{
-    (L:H60_Gun_Trigger_Held, enum)
-    (L:H60_Gun_Trigger_Store, enum)
-    >
-    if{
-        1 (>L:H60_Gun_Firing, bool)
-    }
-    els{
-        0 (>L:H60_Gun_Firing, bool)
-    }
-}
-els{
-    0 (>L:H60_Gun_Firing, bool)
-}
-
-(L:H60_Gun_Trigger_Held, enum)
-(L:H60_Gun_Trigger_Store, enum)
->
-if{
-    (A:SIMULATION TIME, seconds)
-    (>L:H60_Gun_Trigger_Time, seconds)
-}
-
-(L:H60_Gun_Trigger_Held, enum)
-(>L:H60_Gun_Trigger_Store, enum)
-
-Custom trigger logic ^
 </Comment>
 <Element>
 <Select>
@@ -55,6 +25,23 @@ els{
 (L:H60_Gun_Trigger_Held, enum)
 (L:H60_Gun_Trigger_Store, enum)
 >
+(L:H60_HasWeaponPylon, bool) 1 == and
+(L:H60_Gun_Trigger_Oride, bool) or
+(L:H60_GunnerDoorBlocked, bool) 1 == and
+(L:H60_Model_Is_HH60W, bool) 0 == and
+(L:H60_MASTER_ARM, bool) and
+if{
+    3 (&gt;K:WING_LIGHTS_ON)
+}
+els{
+    3 (&gt;K:WING_LIGHTS_OFF)
+}
+
+
+
+(L:H60_Gun_Trigger_Held, enum)
+(L:H60_Gun_Trigger_Store, enum)
+>
 (L:H60_HasWeaponPylon, bool) 0 == and
 (L:H60_Gun_Trigger_Oride, bool) or
 (L:H60_GunnerDoorBlocked, bool) 1 == and
@@ -72,7 +59,7 @@ els{
 >
 (L:H60_HasWeaponPylon, bool) 0 == and
 (L:H60_Gun_Trigger_Oride, bool) or
-(L:H60_Model_Is_HH60W, bool) and
+(L:H60_Model_Is_HH60W, bool) 1 == and
 (L:H60_MASTER_ARM, bool) and
 if{
     2 (&gt;K:WING_LIGHTS_ON)
