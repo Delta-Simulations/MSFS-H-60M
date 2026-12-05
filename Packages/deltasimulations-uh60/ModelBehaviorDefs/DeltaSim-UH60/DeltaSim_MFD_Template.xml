@@ -1,0 +1,970 @@
+<ModelBehaviors>
+    <!-- CREATED FOR DELTA SIMULATION AIRCRAFT###################################### -->
+    <Include ModelBehaviorFile="Asobo\Common.xml"/> 
+    <Include ModelBehaviorFile="Asobo\Airliner\AirlinerCommon.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\Boeing.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\FMC.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\GlassCockpit.xml"/>
+    <Include ModelBehaviorFile="Asobo\Airliner\Airbus.xml"/>
+    <Include Path="DeltaSim_Switch_Template.xml"/>
+    <Include Path="DeltaSim_Lighting_Template.xml"/>
+
+<Template Name="DELTASIM_MFD_Button_Template">
+    <DefaultTemplateParameters>
+        <TOOLTIPID>MFD BTN</TOOLTIPID>
+    </DefaultTemplateParameters>
+    <UseTemplate Name="DELTASIM_PushButton_Template">
+        <TOOLTIPID>#TOOLTIPID#</TOOLTIPID>
+    </UseTemplate>
+    <UseTemplate Name="Panel_Emissive_DELTASIM">
+        <NODE_ID>#NODE_ID#_E</NODE_ID>
+        <VAR>H60_INST_PNL_BACKLIGHT</VAR>
+    </UseTemplate>
+</Template>
+
+<Template Name="DELTASIM_FMC_Button_Template">
+    <DefaultTemplateParameters>
+        <TOOLTIPID>FMC BTN</TOOLTIPID>
+    </DefaultTemplateParameters>
+    <UseTemplate Name="DELTASIM_PushButton_Template">
+        <TOOLTIPID>#TOOLTIPID#</TOOLTIPID>
+    </UseTemplate>
+    <UseTemplate Name="Panel_Emissive_DELTASIM">
+        <NODE_ID>#NODE_ID#_E</NODE_ID>
+        <VAR>H60_LWR_PNL_BACKLIGHT</VAR>
+    </UseTemplate>
+</Template>
+
+<Template Name="DELTASIM_MFD_Switch_Template">
+    <DefaultTemplateParameters>
+        <TOOLTIPID>MFD PWR</TOOLTIPID>
+    </DefaultTemplateParameters>
+
+  <UseTemplate Name="GENERIC_Toggle_Switch_Template">
+    <ANIM>(O:BTN, bool) 100 *</ANIM>
+    <TOOLTIPID>#TOOLTIPID#</TOOLTIPID>
+    <INTERACT_CODE>
+      (O:BTN, bool) ! (&gt;O:BTN, bool)
+      #LEFT_SINGLE_CODE#
+    </INTERACT_CODE>
+
+  </UseTemplate>
+</Template>
+
+<Template Name="DELTASIM_FMC_Template">
+        <DefaultTemplateParameters>
+            <ID>1</ID>
+        </DefaultTemplateParameters>
+
+        <UseTemplate Name="Panel_Emissive_DELTASIM">
+            <NODE_ID>FMS_#ID#_Static_E</NODE_ID>
+            <VAR>H60_LWR_PNL_BACKLIGHT</VAR>
+        </UseTemplate>
+
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_DIR</NODE_ID>
+            <LEFT_SINGLE_CODE>
+            </LEFT_SINGLE_CODE>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_IDENT</NODE_ID>
+            <LEFT_SINGLE_CODE>
+            </LEFT_SINGLE_CODE>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L1</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L2</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L3</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L4</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L5</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R1</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R2</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R3</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R4</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R5</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R5</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_1</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_2</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_3</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_4</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_5</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_6</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_7</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_8</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_9</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_0</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_DOT</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_PLUS</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_BRT_DIM</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_PREV_NEXT</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_PREV_NEXT</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_V</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_U</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_T</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_S</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_W</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_Y</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_Z</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_SPC</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_Q</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_P</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_O</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_N</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_M</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_K</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_J</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_I</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_H</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_G</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_F</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_E</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_D</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_C</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_B</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_A</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_X</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_R_ARROW</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_U_ARROW</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_D_ARROW</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_NAV</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_EGI</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_FPN</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_DAT</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_CLC</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_FIX</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_F1</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_F2</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_MSN</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_CLR</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_XPD</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_INI</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_ZRO</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_STS</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_PPS</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_F3</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_F4</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_ENT</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_COM</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_L_ARROW</NODE_ID>
+        </UseTemplate>
+        <UseTemplate Name="DELTASIM_FMC_Button_Template">
+            <NODE_ID>FMC_#ID#_TST</NODE_ID>
+        </UseTemplate>
+
+
+
+</Template>
+
+
+<Template Name="DELTASIM_FDDCP_Template">
+    <DefaultTemplateParameters>
+        <ID>1</ID>
+    </DefaultTemplateParameters>
+      <Component ID="KNOB_AFCS_REF_SELECT_#ID#" Node="KNOB_AFCS_REF_SELECT_#ID#">
+        <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push">
+          <NODE_ID>KNOB_AFCS_REF_SELECT_#ID#</NODE_ID>
+          <PART_ID>KNOB_AFCS_REF_SELECT_#ID#</PART_ID>
+          <ANIM_NAME_KNOB>KNOB_AFCS_REF_SELECT_#ID#</ANIM_NAME_KNOB>
+      <CLOCKWISE_CODE_DEFAULT_IM>
+        (L:H60_AFCS_REF_SELECT_MODE, enum) ++ 3 min (&gt;L:H60_AFCS_REF_SELECT_MODE)
+      </CLOCKWISE_CODE_DEFAULT_IM>
+      <ANTICLOCKWISE_CODE_DEFAULT_IM>
+        (L:H60_AFCS_REF_SELECT_MODE, enum) -- 0 max (&gt;L:H60_AFCS_REF_SELECT_MODE)
+      </ANTICLOCKWISE_CODE_DEFAULT_IM>
+      <CLOCKWISE_CODE_DRAG_IM>
+        (L:H60_AFCS_REF_SELECT_MODE, enum) ++ 3 min (&gt;L:H60_AFCS_REF_SELECT_MODE)
+      </CLOCKWISE_CODE_DRAG_IM>
+      <ANTICLOCKWISE_CODE_DRAG_IM>
+        (L:H60_AFCS_REF_SELECT_MODE, enum) -- 0 max (&gt;L:H60_AFCS_REF_SELECT_MODE)
+      </ANTICLOCKWISE_CODE_DRAG_IM>
+      <LEFT_SINGLE_CODE>
+        (L:H60_AFCS_REF_SELECT_MODE, enum) 0 == if{ 1 (&gt;K:BAROMETRIC) }
+
+        (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == if{ 200 (&gt;L:H60_CAS_RADALT_HI) }
+        (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == if{ 50 (&gt;L:H60_CAS_RADALT_LO) }
+
+    </LEFT_SINGLE_CODE>
+      <ANIMTIP_0>REF ADJUST LEFT</ANIMTIP_0>
+      <ANIMTIP_0_ON_CURSOR>TurnLeft</ANIMTIP_0_ON_CURSOR>
+      <ANIMTIP_1>REF ADJUST RIGHT</ANIMTIP_1>
+      <ANIMTIP_1_ON_CURSOR>TurnRight</ANIMTIP_1_ON_CURSOR>
+      <ANIMTIP_3>REF ADJUST PUSH</ANIMTIP_3>
+      <ANIMTIP_3_ON_CURSOR>Hand</ANIMTIP_3_ON_CURSOR>
+      <THRESHOLD_X_INPUT>0.05</THRESHOLD_X_INPUT>
+          <THRESHOLD_X_MOUSE>0.015</THRESHOLD_X_MOUSE>
+        </UseTemplate>
+      </Component>
+
+    <Component ID="KNOB_AFCS_REF_ADJUST_#ID#" Node="KNOB_AFCS_REF_ADJUST_#ID#">
+        <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push">
+            <WWISE_EVENT>Cpit_Knob_Move_1</WWISE_EVENT>
+            <WWISE_EVENT_1>Cpit_Knob_Move_1</WWISE_EVENT_1>
+            <NODE_ID>KNOB_AFCS_REF_ADJUST_#ID#</NODE_ID>
+            <PART_ID>KNOB_AFCS_REF_ADJUST_#ID#</PART_ID>
+            <ANIM_NAME_KNOB>KNOB_AFCS_REF_ADJUST_#ID#</ANIM_NAME_KNOB>
+            <CLOCKWISE_CODE_DEFAULT_IM>
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 0 == if{ 1 (&gt;K:KOHLSMAN_INC) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == (L:H60_CAS_RADALT_HI) -1 &gt; and if{
+                (L:H60_CAS_RADALT_HI) 10 + 1000 min (&gt;L:H60_CAS_RADALT_HI) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == (L:H60_CAS_RADALT_LO) -1 &gt; and if{
+                (L:H60_CAS_RADALT_LO) 10 + 990 min (&gt;L:H60_CAS_RADALT_LO) }
+
+            </CLOCKWISE_CODE_DEFAULT_IM>
+            <ANTICLOCKWISE_CODE_DEFAULT_IM>
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 0 == if{ 1 (&gt;K:KOHLSMAN_DEC) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == if{ (L:H60_CAS_RADALT_HI) 10 - 0 max
+                (&gt;L:H60_CAS_RADALT_HI) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == if{ (L:H60_CAS_RADALT_LO) 10 - 0 max
+                (&gt;L:H60_CAS_RADALT_LO) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == (L:H60_CAS_RADALT_HI) 0 == and if{ -1
+                (&gt;L:H60_CAS_RADALT_HI) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == (L:H60_CAS_RADALT_LO) 0 == and if{ -1
+                (&gt;L:H60_CAS_RADALT_LO) }
+            </ANTICLOCKWISE_CODE_DEFAULT_IM>
+            <CLOCKWISE_CODE_DRAG_IM>
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 0 == if{ 1 (&gt;K:KOHLSMAN_INC) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == if{ (L:H60_CAS_RADALT_HI) 10 + 1000 min
+                (&gt;L:H60_CAS_RADALT_HI) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == if{ (L:H60_CAS_RADALT_LO) 10 + 990 min
+                (&gt;L:H60_CAS_RADALT_LO) }
+            </CLOCKWISE_CODE_DRAG_IM>
+            <ANTICLOCKWISE_CODE_DRAG_IM>
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 0 == if{ 1 (&gt;K:KOHLSMAN_DEC) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == if{ (L:H60_CAS_RADALT_HI) 10 - 0 max
+                (&gt;L:H60_CAS_RADALT_HI) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == if{ (L:H60_CAS_RADALT_LO) 10 - 0 max
+                (&gt;L:H60_CAS_RADALT_LO) }
+
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 1 == (L:H60_CAS_RADALT_HI) 0 == and if{ -1
+                (&gt;L:H60_CAS_RADALT_HI) }
+                (L:H60_AFCS_REF_SELECT_MODE, enum) 2 == (L:H60_CAS_RADALT_LO) 0 == and if{ -1
+                (&gt;L:H60_CAS_RADALT_LO) }
+            </ANTICLOCKWISE_CODE_DRAG_IM>
+            <ANIMTIP_0>REF ADJUST LEFT</ANIMTIP_0>
+            <ANIMTIP_0_ON_CURSOR>TurnLeft</ANIMTIP_0_ON_CURSOR>
+            <ANIMTIP_1>REF ADJUST RIGHT</ANIMTIP_1>
+            <ANIMTIP_1_ON_CURSOR>TurnRight</ANIMTIP_1_ON_CURSOR>
+            <ANIMTIP_3>REF ADJUST PUSH</ANIMTIP_3>
+            <ANIMTIP_3_ON_CURSOR>Hand</ANIMTIP_3_ON_CURSOR>
+            <THRESHOLD_X_INPUT>0.05</THRESHOLD_X_INPUT>
+            <THRESHOLD_X_MOUSE>0.015</THRESHOLD_X_MOUSE>
+        </UseTemplate>
+    </Component>
+
+    <Component ID="KNOB_AFCS_ALT_SEL_#ID#" Node="KNOB_AFCS_ALT_SEL_#ID#">
+        <UseTemplate Name="ASOBO_GT_Knob_Infinite_Push">
+            <WWISE_EVENT>Cpit_Knob_Move_1</WWISE_EVENT>
+            <NODE_ID>KNOB_AFCS_ALT_SEL_#ID#</NODE_ID>
+            <PART_ID>KNOB_AFCS_ALT_SEL_#ID#</PART_ID>
+            <ANIM_NAME_KNOB>KNOB_AFCS_ALT_SEL_#ID#</ANIM_NAME_KNOB>
+            <CLOCKWISE_CODE_DEFAULT_IM>
+                (&gt;K:AP_ALT_VAR_INC)
+            </CLOCKWISE_CODE_DEFAULT_IM>
+            <ANTICLOCKWISE_CODE_DEFAULT_IM>
+                (&gt;K:AP_ALT_VAR_DEC)
+            </ANTICLOCKWISE_CODE_DEFAULT_IM>
+            <CLOCKWISE_CODE_DRAG_IM>
+                (&gt;K:AP_ALT_VAR_INC)
+            </CLOCKWISE_CODE_DRAG_IM>
+            <ANTICLOCKWISE_CODE_DRAG_IM>
+                (&gt;K:AP_ALT_VAR_DEC)
+            </ANTICLOCKWISE_CODE_DRAG_IM>
+            <LEFT_SINGLE_CODE>(A:INDICATED ALTITUDE, feet) (&gt;K:AP_ALT_VAR_SET_ENGLISH)</LEFT_SINGLE_CODE>
+            <ANIMTIP_0>DEC ALTITUDE</ANIMTIP_0>
+            <ANIMTIP_0_ON_CURSOR>TurnLeft</ANIMTIP_0_ON_CURSOR>
+            <ANIMTIP_1>INC ALTITUDE</ANIMTIP_1>
+            <ANIMTIP_1_ON_CURSOR>TurnRight</ANIMTIP_1_ON_CURSOR>
+            <ANIMTIP_3>SET CURRENT</ANIMTIP_3>
+            <ANIMTIP_3_ON_CURSOR>Hand</ANIMTIP_3_ON_CURSOR>
+            <THRESHOLD_X_INPUT>0.05</THRESHOLD_X_INPUT>
+            <THRESHOLD_X_MOUSE>0.015</THRESHOLD_X_MOUSE>
+        </UseTemplate>
+    </Component>
+
+    <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_NAV_MODE_#ID#</NODE_ID>
+        <TOOLTIPID>ROLL NAV MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_NAV_MODE_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="Panel_Emissive_DELTASIM">
+        <NODE_ID>AFCS_Pnl_#ID#</NODE_ID>
+        <VAR>H60_INST_PNL_BACKLIGHT</VAR>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_GS_#ID#</NODE_ID>
+        <TOOLTIPID>VERTICAL NAV MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_GS_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_RADALT_#ID#</NODE_ID>
+        <TOOLTIPID>RADALT MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+            1 (&gt;K:AP_ALT_RADIO_MODE_TOGGLE)
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_RADALT_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_ALTP_#ID#</NODE_ID>
+        <TOOLTIPID>PRESELECT ALT MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_ALTP_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_ALT_#ID#</NODE_ID>
+        <TOOLTIPID>ALT MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+            1 (&gt;K:AP_ALT_HOLD)
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_ALT_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_IAS_#ID#</NODE_ID>
+        <TOOLTIPID>SPD MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_IAS_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_HDG_#ID#</NODE_ID>
+        <TOOLTIPID>HDG MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+            1 (&gt;K:AP_HDG_HOLD)
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_HDG_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_VS_#ID#</NODE_ID>
+        <TOOLTIPID>VS MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_VS_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_COUPLE_#ID#</NODE_ID>
+        <TOOLTIPID>COUPLE AUTOPILOT</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_AFCS_CPLD, bool) ! (&gt;L:H60_AFCS_CPLD, bool)
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_COUPLE_#ID#</NODE_ID>
+        <TRUECODE>
+          (L:H60_AFCS_CPLD, bool)
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_GO_AROUND_#ID#</NODE_ID>
+        <TOOLTIPID>GO AROUND MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_GO_AROUND_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_DECL_#ID#</NODE_ID>
+        <TOOLTIPID>DECL MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_DECL_#ID#</NODE_ID>
+        <TRUECODE>
+        </TRUECODE>
+      </UseTemplate>
+
+      
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_HVR_#ID#</NODE_ID>
+        <TOOLTIPID>HOVER MODE</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_AFCS_HVR, bool) ! (&gt;L:H60_AFCS_HVR, bool)
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_HVR_#ID#</NODE_ID>
+        <TRUECODE>
+          (L:H60_AFCS_HVR, bool)
+        </TRUECODE>
+      </UseTemplate>
+      <UseTemplate Name="DELTASIM_PushButton_Template">
+        <NODE_ID>Button_FD_#ID#</NODE_ID>
+        <TOOLTIPID>FLIGHT DIRECTOR</TOOLTIPID>
+        <LEFT_SINGLE_CODE>
+            (K:TOGGLE_FLIGHT_DIRECTOR) ! (&gt;K:TOGGLE_FLIGHT_DIRECTOR)
+        </LEFT_SINGLE_CODE>
+      </UseTemplate>
+      <UseTemplate Name="Korry_Emmis_DELTASIM">
+        <NODE_ID>KORRY_AFCS_ENGAGED_FD_#ID#</NODE_ID>
+        <TRUECODE>
+          (A:AUTOPILOT FLIGHT DIRECTOR ACTIVE, bool)
+        </TRUECODE>
+      </UseTemplate>
+</Template>
+
+
+<Template Name="DELTASIM_MFD_Template">
+    <DefaultTemplateParameters>
+        <ID>1</ID>
+    </DefaultTemplateParameters>
+
+  <UseTemplate Name="GENERIC_Toggle_Switch_Template">
+    <ANIM>(L:H60_MFD_#ID#_PWR_BTN, bool) 100 *</ANIM>
+    <NODE_ID>Button_MFD_#ID#_PWR</NODE_ID>
+    <TOOLTIPID>MFD #ID# PWR</TOOLTIPID>
+    <INTERACT_CODE>
+      (L:H60_MFD_#ID#_PWR_BTN, bool) ! (&gt;L:H60_MFD_#ID#_PWR_BTN, bool)
+    </INTERACT_CODE>
+    <WWISE_EVENT_1>Cpit_PlasticButton_Out</WWISE_EVENT_1>
+    <WWISE_EVENT_2>Cpit_PlasticButton_Out</WWISE_EVENT_2>
+  </UseTemplate>
+
+    <Component ID="MFD_BRT_#ID#" Node="MFD_#ID#">
+      <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+        <EMISSIVE_CODE>
+          (A:GLASSCOCKPIT AUTOMATIC BRIGHTNESS, percent over 100) (L:H60_MFD_BKLT, enum) 10 / * 0.05 +
+        </EMISSIVE_CODE>
+      </UseTemplate>
+      </Component>
+
+    <UseTemplate Name="Panel_Emissive_DELTASIM">
+        <NODE_ID>MFD_#ID#_Base_E</NODE_ID>
+        <VAR>H60_INST_PNL_BACKLIGHT</VAR>
+    </UseTemplate>
+
+
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_B_1</NODE_ID>
+        <LEFT_SINGLE_CODE>
+        0 (&gt;L:H60_MFD_#ID#_MODE, bool)
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_B_2</NODE_ID>
+        <LEFT_SINGLE_CODE>
+        1 (&gt;L:H60_MFD_#ID#_MODE, bool)
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_B_3</NODE_ID>
+        <LEFT_SINGLE_CODE>
+        (L:H60_MFD_#ID#_MODE, enum) 2 == 
+        if{
+            7 (&gt;L:H60_MFD_#ID#_MODE, enum)
+        } els{
+            2 (&gt;L:H60_MFD_#ID#_MODE, enum)
+        }
+
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_B_4</NODE_ID>
+        <LEFT_SINGLE_CODE>
+        3 (&gt;L:H60_MFD_#ID#_MODE, bool)
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_B_5</NODE_ID>
+        <LEFT_SINGLE_CODE>
+        4 (&gt;L:H60_MFD_#ID#_MODE, bool)
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_B_6</NODE_ID>
+        <LEFT_SINGLE_CODE>
+        5 (&gt;L:H60_MFD_#ID#_MODE, bool)
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_L_1</NODE_ID>     
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_ORIENT, bool) ! (&gt;L:H60_TAC_MAP_ORIENT, bool)
+            }
+
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_L_2</NODE_ID>     
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_L_3</NODE_ID>     
+    </UseTemplate>
+
+        <!-- Zoom - Tac Map -->
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_L_4</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_SCALE, bool) ++ 17 min (&gt;L:H60_TAC_MAP_SCALE, bool)
+            }
+            
+
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_L_5</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, enum) 4 == 
+            (L:H60_MFD_#ID#_MODE, enum) 1 == or
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_SCALE, bool) --  4 max (&gt;L:H60_TAC_MAP_SCALE, bool)
+            }
+            (L:H60_MFD_#ID#_MODE, bool) 2 == 
+            if{
+                (L:H60_EICAS_Page_Advis) 1 + (&gt;L:H60_EICAS_Page_Advis)
+            }
+
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_L_6</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_NORTH_ARROW, bool) ! (&gt;L:H60_TAC_MAP_NORTH_ARROW, bool)
+            }
+
+            (L:H60_MFD_#ID#_MODE, bool) 2 == 
+            if{
+                (L:H60_EICAS_Page_Advis) 1 - 0 max (&gt;L:H60_EICAS_Page_Advis)
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_U_1</NODE_ID>     
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_U_2</NODE_ID>     
+    </UseTemplate>
+        <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_U_3</NODE_ID>     
+    </UseTemplate>
+        <!-- Center/Decenter - Tac Map -->
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_U_4</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_CTR, bool) ! (&gt;L:H60_TAC_MAP_CTR, bool)
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_U_5</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 2 == 
+            if{
+                7 (&gt;L:H60_MFD_#ID#_MODE)
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_U_6</NODE_ID>     
+    </UseTemplate>
+
+
+
+        <Component ID="Button_MFD_#ID#_BK_LT">
+            <Parameters Type="Default">
+                <NODE_ID>Button_MFD_#ID#_BK_LT</NODE_ID>
+                <ANIM_NAME>Button_MFD_#ID#_BK_LT</ANIM_NAME>
+                <PART_ID>Button_MFD_#ID#_BK_LT</PART_ID>
+                <WWISE_EVENT_1>button_mfd_press</WWISE_EVENT_1>
+                <WWISE_EVENT_2>button_mfd_release</WWISE_EVENT_2>
+            </Parameters>
+            <Parameters Type="Default">
+                <TOOLTIP_TITLE>'BRIGHTNESS'</TOOLTIP_TITLE>
+                <TT_ICON>PUSH</TT_ICON>
+                <TT_INTERACTION_FLAGS>PRIMARY_DOWN</TT_INTERACTION_FLAGS>
+                <TT_DESCRIPTION>'ADJUST BRIGms
+                    marHTNESS'</TT_DESCRIPTION>
+                <TOOLTIP_DISABLED>True</TOOLTIP_DISABLED>
+            </Parameters>
+            <Component ID="#NODE_ID#" Node="#NODE_ID#">
+                <UseInputEvent ID="GEN_TOOLTIP">
+                    <TT_BASIC_ONLY>#NODE_ID#</TT_BASIC_ONLY>
+                </UseInputEvent>
+                <UseTemplate Name="ASOBO_GT_Switch_3States">
+                    <TOOLTIP_ENTRY_0>MV_#NODE_ID#</TOOLTIP_ENTRY_0>
+                    <SWITCH_POSITION_TYPE>L</SWITCH_POSITION_TYPE>
+                    <SWITCH_POSITION_VAR>#ANIM_NAME#</SWITCH_POSITION_VAR>
+                    <CODE_POS_0>
+                        (L:H60_MFD_BKLT, enum) ++ 15 min (&gt;L:H60_MFD_BKLT, enum)
+                    </CODE_POS_0>
+                    <CODE_POS_1>
+                    </CODE_POS_1>
+                    <CODE_POS_2>
+                        (L:H60_MFD_BKLT, enum) -- 1 max (&gt;L:H60_MFD_BKLT, enum)
+                    </CODE_POS_2>
+                    <MOMENTARY_SWITCH>True</MOMENTARY_SWITCH>
+                    <STATE0_TIMER>0.01</STATE0_TIMER>
+                    <STATE_MAX_TIMER>0.01</STATE_MAX_TIMER>
+                </UseTemplate>
+            </Component>
+         <UseTemplate Name="Panel_Emissive_DELTASIM">
+                <NODE_ID>Button_MFD_#ID#_BK_LT_E</NODE_ID>
+                <VAR>H60_INST_PNL_BACKLIGHT</VAR>
+            </UseTemplate>
+        </Component>
+
+        <Component ID="Button_MFD_#ID#_VID_BRT">
+            <Parameters Type="Default">
+                <NODE_ID>Button_MFD_#ID#_VID_BRT</NODE_ID>
+                <ANIM_NAME>Button_MFD_#ID#_VID_BRT</ANIM_NAME>
+                <PART_ID>Button_MFD_#ID#_VID_BRT</PART_ID>
+                <WWISE_EVENT_1>button_mfd_press</WWISE_EVENT_1>
+                <WWISE_EVENT_2>button_mfd_release</WWISE_EVENT_2>
+            </Parameters>
+            <Component ID="#NODE_ID#" Node="#NODE_ID#">
+                <UseInputEvent ID="GEN_TOOLTIP">
+                    <TT_BASIC_ONLY>#NODE_ID#</TT_BASIC_ONLY>
+                </UseInputEvent>
+                <UseTemplate Name="ASOBO_GT_Switch_3States">
+                    <TOOLTIP_ENTRY_0>MV_#NODE_ID#</TOOLTIP_ENTRY_0>
+                    <SWITCH_POSITION_TYPE>L</SWITCH_POSITION_TYPE>
+                    <SWITCH_POSITION_VAR>#ANIM_NAME#</SWITCH_POSITION_VAR>
+                    <CODE_POS_0>
+                        (L:H60_MFD_VID_BRT) -- 1 max (&gt;L:H60_MFD_VID_BRT)
+                    </CODE_POS_0>
+                    <CODE_POS_1>
+
+                    </CODE_POS_1>
+                    <CODE_POS_2>
+                        (L:H60_MFD_VID_BRT) ++ 10 min (&gt;L:H60_MFD_VID_BRT)
+                    </CODE_POS_2>
+                    <MOMENTARY_SWITCH>True</MOMENTARY_SWITCH>
+                    <STATE0_TIMER>0.01</STATE0_TIMER>
+                    <STATE_MAX_TIMER>0.01</STATE_MAX_TIMER>
+                </UseTemplate>
+            </Component>
+            <UseTemplate Name="Panel_Emissive_DELTASIM">
+                <NODE_ID>Button_MFD_#ID#_VID_BRT_E</NODE_ID>
+                <VAR>H60_INST_PNL_BACKLIGHT</VAR>
+            </UseTemplate>
+        </Component>
+        <Component ID="Button_MFD_#ID#_VID_CONT">
+            <Parameters Type="Default">
+                <NODE_ID>Button_MFD_#ID#_VID_CONT</NODE_ID>
+                <ANIM_NAME>Button_MFD_#ID#_VID_CONT</ANIM_NAME>
+                <PART_ID>Button_MFD_#ID#_VID_CONT</PART_ID>
+                <WWISE_EVENT_1>button_mfd_press</WWISE_EVENT_1>
+                <WWISE_EVENT_2>button_mfd_release</WWISE_EVENT_2>
+            </Parameters>
+            <Component ID="#NODE_ID#" Node="#NODE_ID#">
+                <UseInputEvent ID="GEN_TOOLTIP">
+                    <TT_BASIC_ONLY>#NODE_ID#</TT_BASIC_ONLY>
+                </UseInputEvent>
+                <UseTemplate Name="ASOBO_GT_Switch_3States">
+                    <TOOLTIP_ENTRY_0>MV_#NODE_ID#</TOOLTIP_ENTRY_0>
+                    <SWITCH_POSITION_TYPE>L</SWITCH_POSITION_TYPE>
+                    <SWITCH_POSITION_VAR>#ANIM_NAME#</SWITCH_POSITION_VAR>
+                    <CODE_POS_0>
+                        (L:H60_MFD_VID_CONT) -- 1 max (&gt;L:H60_MFD_VID_CONT)
+                    </CODE_POS_0>
+                    <CODE_POS_1>
+
+                    </CODE_POS_1>
+                    <CODE_POS_2>
+                        (L:H60_MFD_VID_CONT) ++ 10 min (&gt;L:H60_MFD_VID_CONT)
+                    </CODE_POS_2>
+                    <MOMENTARY_SWITCH>True</MOMENTARY_SWITCH>
+                    <STATE0_TIMER>0.01</STATE0_TIMER>
+                    <STATE_MAX_TIMER>0.01</STATE_MAX_TIMER>
+                </UseTemplate>
+            </Component>
+            <UseTemplate Name="Panel_Emissive_DELTASIM">
+                <NODE_ID>Button_MFD_#ID#_VID_CONT_E</NODE_ID>
+                <VAR>H60_INST_PNL_BACKLIGHT</VAR>
+            </UseTemplate>
+        </Component>
+
+        <!-- Right Side - Show/Hide Legend - Tac Map -->
+
+                
+
+
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_R_1</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_R_2</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, enum) 4 == 
+            (L:H60_MFD_#ID#_MODE, enum) 1 == or
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_SCALE_MODE, bool) ! (&gt;L:H60_TAC_MAP_SCALE_MODE, bool)
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_R_3</NODE_ID>     
+    </UseTemplate>
+        <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_R_4</NODE_ID>     
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_R_5</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            (L:H60_TAC_MAP_LEGEND_VIS, bool) 0 == and
+            if{
+                (L:H60_TAC_MAP_MODE) 1 + (&gt;L:H60_TAC_MAP_MODE)
+                (L:H60_TAC_MAP_MODE) 4 &gt; if{ 1 (&gt;L:H60_TAC_MAP_MODE) }
+            }
+            (L:H60_MFD_#ID#_MODE, bool) 2 == 
+            if{
+                (L:H60_EICAS_Page_Warning) 1 + (&gt;L:H60_EICAS_Page_Warning)
+            }
+            (L:H60_MFD_#ID#_MODE, bool) 5 == 
+            if{
+                (L:H60_DTC_LOAD, enum) ++ (&gt;L:H60_DTC_LOAD, enum)
+            }
+            (L:H60_MFD_#ID#_MODE, bool) 7 == 
+            if{
+                (L:H60_MFD_Debug_Mode, bool) ! (&gt;L:H60_MFD_Debug_Mode, bool)
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+    <UseTemplate Name="DELTASIM_MFD_Button_Template">
+        <NODE_ID>Button_MFD_#ID#_R_6</NODE_ID>
+        <LEFT_SINGLE_CODE>
+            (L:H60_MFD_#ID#_MODE, bool) 4 == 
+            
+            if{
+                (L:H60_TAC_MAP_LEGEND_VIS, bool) ! (&gt;L:H60_TAC_MAP_LEGEND_VIS, bool)
+            }
+
+            (L:H60_MFD_#ID#_MODE, bool) 2 == 
+            if{
+                (L:H60_EICAS_Page_Warning) 1 - 0 max (&gt;L:H60_EICAS_Page_Warning)
+            }
+        </LEFT_SINGLE_CODE>
+    </UseTemplate>
+
+
+
+</Template>
+</ModelBehaviors>

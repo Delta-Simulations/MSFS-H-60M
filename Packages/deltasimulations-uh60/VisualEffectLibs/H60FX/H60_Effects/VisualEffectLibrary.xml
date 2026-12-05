@@ -1,0 +1,8 @@
+<VisualEffectLibrary Version="1.0.0">
+	<VisualEffect File="TracerMinigun"/>
+	<VisualEffect File="WaterDropFXWhite"/>
+	<VisualEffect File="WaterdropWhiteTank"/>
+	<VisualEffect File="WaterDropFXRed"/>
+	<VisualEffect File="LargeCalGun"/>
+</VisualEffectLibrary>
+

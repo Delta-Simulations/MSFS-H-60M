@@ -1,0 +1,121 @@
+<Gauge Name="H60_CARGO_SYS" Version="1.0">
+<Comment>
+Bambi bucket system
+
+Using seperate WASM system to spawn in object
+************************************************
+</Comment>
+<Element>
+<Select>
+<Value>
+
+(L:H60_Gun_Trigger_Held, enum)
+(L:H60_Gun_Trigger_Store, enum)
+>
+(L:H60_Gun_Trigger_Oride, bool) or
+(L:H60_HasWeaponPylon, bool) and
+(L:H60_MASTER_ARM, bool) and
+if{
+    1 (>L:H60_Gun_Firing, bool)
+}
+els{
+    0 (>L:H60_Gun_Firing, bool)
+}
+
+(L:H60_Gun_Trigger_Held, enum)
+(L:H60_Gun_Trigger_Store, enum)
+>
+(L:H60_HasWeaponPylon, bool) 1 == and
+(L:H60_Gun_Trigger_Oride, bool) or
+(L:H60_GunnerDoorBlocked, bool) 1 == and
+(L:H60_Model_Is_HH60W, bool) 0 == and
+(L:H60_MASTER_ARM, bool) and
+if{
+    3 (&gt;K:WING_LIGHTS_ON)
+}
+els{
+    3 (&gt;K:WING_LIGHTS_OFF)
+}
+
+
+
+(L:H60_Gun_Trigger_Held, enum)
+(L:H60_Gun_Trigger_Store, enum)
+>
+(L:H60_HasWeaponPylon, bool) 0 == and
+(L:H60_Gun_Trigger_Oride, bool) or
+(L:H60_GunnerDoorBlocked, bool) 1 == and
+(L:H60_Model_Is_HH60W, bool) 0 == and
+(L:H60_MASTER_ARM, bool) and
+if{
+    1 (&gt;K:WING_LIGHTS_ON)
+}
+els{
+    1 (&gt;K:WING_LIGHTS_OFF)
+}
+
+(L:H60_Gun_Trigger_Held, enum)
+(L:H60_Gun_Trigger_Store, enum)
+>
+(L:H60_HasWeaponPylon, bool) 0 == and
+(L:H60_Gun_Trigger_Oride, bool) or
+(L:H60_Model_Is_HH60W, bool) 1 == and
+(L:H60_MASTER_ARM, bool) and
+if{
+    2 (&gt;K:WING_LIGHTS_ON)
+}
+els{
+    2 (&gt;K:WING_LIGHTS_OFF)
+}
+
+
+
+(L:H60_Gun_Trigger_Held, enum)
+(>L:H60_Gun_Trigger_Store, enum)
+
+
+
+</Value>
+</Select>
+</Element>	
+
+<Element>
+<Select>
+<Value>
+
+(L:H60_Helitank_Installed, bool) 1 ==
+if{ 
+    14 (&gt;L:H60_WaterIntakeHeight, feet) 
+    0 (&gt;L:H60_Cargo_BambiBucket_Installed, bool)
+}
+els{ 20 (&gt;L:H60_WaterIntakeHeight, feet) }
+
+
+
+
+(L:H60_Trigger_Override, bool) 
+(A:SIM ON GROUND, bool) 0 == and
+(&gt;L:H60_Trigger_Held, bool)
+
+(A:SURFACE TYPE, enum) 2 ==
+if{ 1 (&gt;L:H60_Above_Water,bool) }
+els{ 0 (&gt;L:H60_Above_Water,bool) }
+
+(L:H60_Above_Water, bool) 1 ==
+(A:RADIO HEIGHT, feet) (L:H60_WaterIntakeHeight, feet) &lt; and
+(A:AIRSPEED TRUE, knots) abs 5 &lt; and
+if{ 100 (&gt;L:H60_Cargo_Bambi_Water_Lvl,enum) }
+
+(L:H60_Cargo_Bambi_Water_Lvl,number) 0 &gt;
+(L:H60_Trigger_Held, bool) 1 == and
+if{ 
+    (L:H60_Cargo_Bambi_Water_Lvl,number) 0.3 - 
+    (&gt;L:H60_Cargo_Bambi_Water_Lvl,number)
+}
+ 
+
+</Value>
+</Select>
+</Element>	
+
+</Gauge>

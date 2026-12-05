@@ -1,0 +1,3759 @@
+{
+  "content": [
+    {
+      "path": "ContentInfo/deltasimulations-uh60/Thumbnail.jpg",
+      "size": 5446,
+      "date": 133082479646547135
+    },
+    {
+      "path": "Effects/fx_H60Cabin.fx",
+      "size": 1358,
+      "date": 132953011752102098
+    },
+    {
+      "path": "Effects/fx_H60CmpassLGT.fx",
+      "size": 1353,
+      "date": 133502046781411330
+    },
+    {
+      "path": "Effects/fx_H60CpitSpot.fx",
+      "size": 1360,
+      "date": 134397720948545385
+    },
+    {
+      "path": "Effects/fx_H60CpitSpotGrn.fx",
+      "size": 1354,
+      "date": 134397720929034606
+    },
+    {
+      "path": "Effects/fx_H60Glaresheild.fx",
+      "size": 1358,
+      "date": 132946296190361944
+    },
+    {
+      "path": "Effects/fx_vclightGre.fx",
+      "size": 1277,
+      "date": 132483237009211465
+    },
+    {
+      "path": "Effects/LIGHT_H60_BeaconDay.fx",
+      "size": 1151,
+      "date": 133458634651780950
+    },
+    {
+      "path": "Effects/LIGHT_H60_BeaconNight.fx",
+      "size": 1149,
+      "date": 132946304301012530
+    },
+    {
+      "path": "Effects/LIGHT_H60_GunFX.fx",
+      "size": 1354,
+      "date": 134395333033595281
+    },
+    {
+      "path": "Effects/LIGHT_H60_Landing.fx",
+      "size": 1155,
+      "date": 134394571260790300
+    },
+    {
+      "path": "Effects/LIGHT_H60_NavigationGreen.fx",
+      "size": 1152,
+      "date": 132725078219744031
+    },
+    {
+      "path": "Effects/LIGHT_H60_NavigationRed.fx",
+      "size": 1149,
+      "date": 132725078219911550
+    },
+    {
+      "path": "Effects/LIGHT_H60_NavWhite.fx",
+      "size": 4859,
+      "date": 130046449680000000
+    },
+    {
+      "path": "Effects/LIGHT_H60_Spotlight.fx",
+      "size": 1159,
+      "date": 134394559097684227
+    },
+    {
+      "path": "Effects/LIGHT_H60_Strobe2.fx",
+      "size": 1147,
+      "date": 132725078220784865
+    },
+    {
+      "path": "html_ui/Fonts/AP_DISP.ttf",
+      "size": 180360,
+      "date": 132924015632256056
+    },
+    {
+      "path": "html_ui/Fonts/BoeingFont.ttf",
+      "size": 38748,
+      "date": 132924001478493535
+    },
+    {
+      "path": "html_ui/Fonts/Digital7Mono.ttf",
+      "size": 34404,
+      "date": 132924001478683029
+    },
+    {
+      "path": "html_ui/Fonts/mono.ttf",
+      "size": 136716,
+      "date": 132924001478912417
+    },
+    {
+      "path": "html_ui/Fonts/OCRB.otf",
+      "size": 11396,
+      "date": 132924001479091938
+    },
+    {
+      "path": "html_ui/Fonts/OCRB.ttf",
+      "size": 21236,
+      "date": 132924001479301376
+    },
+    {
+      "path": "html_ui/Fonts/OcrB2.ttf",
+      "size": 52576,
+      "date": 132924001479505888
+    },
+    {
+      "path": "html_ui/Images/EFB/H60_TopDown.png",
+      "size": 404857,
+      "date": 134396857803443824
+    },
+    {
+      "path": "html_ui/Images/EFB_Backround.jpg",
+      "size": 1407098,
+      "date": 132958219742253095
+    },
+    {
+      "path": "html_ui/Images/EFB_BACKROUND.psd",
+      "size": 6375857,
+      "date": 132958219638361233
+    },
+    {
+      "path": "html_ui/Images/HUDH60.jpg",
+      "size": 329623,
+      "date": 132926219882913379
+    },
+    {
+      "path": "html_ui/Images/LineArtEXT.png",
+      "size": 359373,
+      "date": 133432737118988055
+    },
+    {
+      "path": "html_ui/Images/LOGO.png",
+      "size": 449961,
+      "date": 132832329402043172
+    },
+    {
+      "path": "html_ui/Images/MFD/10012500001603000000.svg",
+      "size": 221,
+      "date": 134175918080467994
+    },
+    {
+      "path": "html_ui/Images/MFD/10012500001803000000.svg",
+      "size": 440,
+      "date": 134175918364984662
+    },
+    {
+      "path": "html_ui/Images/MFD/10012500001811000000.svg",
+      "size": 370,
+      "date": 134175918261623817
+    },
+    {
+      "path": "html_ui/Images/MFD/10031000001900000000.svg",
+      "size": 691,
+      "date": 134175903081698363
+    },
+    {
+      "path": "html_ui/Images/MFD/10031500001110000000.svg",
+      "size": 364,
+      "date": 134175858762965653
+    },
+    {
+      "path": "html_ui/Images/MFD/10031500001403000000.svg",
+      "size": 480,
+      "date": 134175860905606757
+    },
+    {
+      "path": "html_ui/Images/MFD/10032000001213010000.svg",
+      "size": 769,
+      "date": 134175861456602990
+    },
+    {
+      "path": "html_ui/Images/MFD/10032000001213050000.svg",
+      "size": 805,
+      "date": 134175861148678486
+    },
+    {
+      "path": "html_ui/Images/MFD/10032500001318000000.svg",
+      "size": 216,
+      "date": 134177656636104512
+    },
+    {
+      "path": "html_ui/Images/MFD/10032500001319000000.svg",
+      "size": 220,
+      "date": 134175862574752615
+    },
+    {
+      "path": "html_ui/Images/MFD/10032500001508000000.svg",
+      "size": 778,
+      "date": 134175859190065968
+    },
+    {
+      "path": "html_ui/Images/MFD/10034000001313000000.svg",
+      "size": 660,
+      "date": 134175903993810831
+    },
+    {
+      "path": "html_ui/Images/MFD/10041500001604030000.svg",
+      "size": 791,
+      "date": 134175901800196685
+    },
+    {
+      "path": "html_ui/Images/MFD/10061000001504000000.svg",
+      "size": 374,
+      "date": 134175902488187650
+    },
+    {
+      "path": "html_ui/Images/MFD/10061500001110000000.svg",
+      "size": 380,
+      "date": 134175898078185905
+    },
+    {
+      "path": "html_ui/Images/MFD/AIRPORT.svg",
+      "size": 525,
+      "date": 134177668297498302
+    },
+    {
+      "path": "html_ui/Images/MFD/Base_WP.svg",
+      "size": 1249,
+      "date": 134177668297295259
+    },
+    {
+      "path": "html_ui/Images/MFD/FMS_Waypoint.svg",
+      "size": 1251,
+      "date": 134177668742902055
+    },
+    {
+      "path": "html_ui/Images/MFD/INTERSECTION.svg",
+      "size": 269,
+      "date": 134177668297602541
+    },
+    {
+      "path": "html_ui/Images/MFD/NDB.svg",
+      "size": 924,
+      "date": 134177668297556819
+    },
+    {
+      "path": "html_ui/Images/MFD/PFDTape.svg",
+      "size": 4797,
+      "date": 134186053801806933
+    },
+    {
+      "path": "html_ui/Images/MFD/TACAN.svg",
+      "size": 1463,
+      "date": 134177668297450623
+    },
+    {
+      "path": "html_ui/Images/MFD/VOR.svg",
+      "size": 931,
+      "date": 134177668297347497
+    },
+    {
+      "path": "html_ui/Images/MFD/VORTAC.svg",
+      "size": 1685,
+      "date": 134177668297399889
+    },
+    {
+      "path": "html_ui/Images/MFD/WP_Icon.png",
+      "size": 1071,
+      "date": 134175869566698984
+    },
+    {
+      "path": "html_ui/Images/REF/clock - Copy.png",
+      "size": 16794,
+      "date": 132959366086143567
+    },
+    {
+      "path": "html_ui/Images/REF/clockH60.png",
+      "size": 18419,
+      "date": 132959464798243121
+    },
+    {
+      "path": "html_ui/Images/REF/EICAS.png",
+      "size": 1469264,
+      "date": 133767937502826860
+    },
+    {
+      "path": "html_ui/Images/REF/ESIS - Copy.png",
+      "size": 92405,
+      "date": 132959365103442926
+    },
+    {
+      "path": "html_ui/Images/REF/ESIS.png",
+      "size": 92405,
+      "date": 132959365103442926
+    },
+    {
+      "path": "html_ui/Images/REF/FDDCP_UV.png",
+      "size": 32242,
+      "date": 133899450152916655
+    },
+    {
+      "path": "html_ui/Images/REF/MPD_AVIONICS10.png",
+      "size": 169151,
+      "date": 133781059701942513
+    },
+    {
+      "path": "html_ui/Images/REF/MPD_AVIONICS11.png",
+      "size": 1152916,
+      "date": 133888921561339017
+    },
+    {
+      "path": "html_ui/Images/REF/MPD_AVIONICS2.png",
+      "size": 403168,
+      "date": 133781058160597016
+    },
+    {
+      "path": "html_ui/Images/REF/MPD_AVIONICS4.png",
+      "size": 141587,
+      "date": 133781058387707017
+    },
+    {
+      "path": "html_ui/Images/REF/pfd.png",
+      "size": 904207,
+      "date": 133767936874195159
+    },
+    {
+      "path": "html_ui/Images/REF/Tacmap.png",
+      "size": 1650264,
+      "date": 133768172076298741
+    },
+    {
+      "path": "html_ui/Images/Top_down.bmp",
+      "size": 17280054,
+      "date": 132958243367437222
+    },
+    {
+      "path": "html_ui/Images/Top_down.png",
+      "size": 4477343,
+      "date": 132958251132094943
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/AP/template.html",
+      "size": 245024,
+      "date": 134409261263142170
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/AP/template.js",
+      "size": 1728,
+      "date": 134409261263142170
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/FA18_DDI_HUD.html",
+      "size": 222,
+      "date": 132930938059375271
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/FA18_DDI_HUD.js",
+      "size": 4287,
+      "date": 132930949276565753
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/FA18_DDI_Map.js",
+      "size": 3155,
+      "date": 132841546378216969
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/FA18_DDI_Page.js",
+      "size": 923,
+      "date": 132817636602267009
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_CSTR_AMBER.svg",
+      "size": 2420,
+      "date": 132817636602306902
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_CSTR_MAGENTA.svg",
+      "size": 2422,
+      "date": 132817636602316876
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_CSTR_WHITE.svg",
+      "size": 2420,
+      "date": 132817636602316876
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_LEVEL_OFF_BLUE.svg",
+      "size": 2613,
+      "date": 132817636602326851
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_LEVEL_OFF_MAGENTA.svg",
+      "size": 2616,
+      "date": 132817636602346796
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT.png",
+      "size": 1452,
+      "date": 132817636602376717
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT.svg",
+      "size": 2352,
+      "date": 132817636602376717
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT7.png",
+      "size": 1452,
+      "date": 132817636602376717
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT8.png",
+      "size": 1452,
+      "date": 132817636602386690
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_HELIPORT_PINK.png",
+      "size": 1452,
+      "date": 132817636602406637
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_NON_TOWERED_NON_SERVICED_PINK.png",
+      "size": 1452,
+      "date": 132817636602416622
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_NON_TOWERED_SEAPLANE_CIV_PINK.png",
+      "size": 1452,
+      "date": 132817636602416622
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_NON_TOWERED_SERVICED_PINK.png",
+      "size": 1452,
+      "date": 132817636602416622
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_PRIVATE_PINK.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_TOWERED_NON_SERVICED_BLUE.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_TOWERED_SEAPLANE_CIV_BLUE.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_TOWERED_SERVICED_BLUE.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_AIRPORT_UNKNOWN_PINK.png",
+      "size": 1452,
+      "date": 132817636602436558
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION.png",
+      "size": 1888,
+      "date": 132817636602436558
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION.svg",
+      "size": 2711,
+      "date": 132817636602446532
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION_ACTIVE.png",
+      "size": 1071,
+      "date": 132817636602446532
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION_ACTIVE.svg",
+      "size": 2481,
+      "date": 132817636602446532
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN.png",
+      "size": 961,
+      "date": 132817636602456505
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN.svg",
+      "size": 2376,
+      "date": 132817636602456505
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN_ACTIVE.png",
+      "size": 991,
+      "date": 132817636602466475
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN_ACTIVE.svg",
+      "size": 2414,
+      "date": 132817636602476454
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_NDB_WAYPOINT.png",
+      "size": 1452,
+      "date": 132817636602506372
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_NDB_WAYPOINT.svg",
+      "size": 2352,
+      "date": 132817636602516351
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_PLANE.png",
+      "size": 901,
+      "date": 132817636602516351
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_PLANE.svg",
+      "size": 3120,
+      "date": 132817636602526315
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_PLANE_OTHER.png",
+      "size": 1687,
+      "date": 132817636602526315
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_PLANE_OTHER.svg",
+      "size": 3602,
+      "date": 132817636602526315
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_TCAS_OTHER_A320.svg",
+      "size": 2483,
+      "date": 132817636602536290
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_TCAS_PROX_A320.svg",
+      "size": 2485,
+      "date": 132817636602546266
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_TCAS_RA_A320.svg",
+      "size": 2442,
+      "date": 132817636602556237
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_TCAS_TA_A320.svg",
+      "size": 2424,
+      "date": 132817636602566211
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR.png",
+      "size": 1452,
+      "date": 132817636602576185
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR.svg",
+      "size": 2352,
+      "date": 132817636602576185
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DISPLAYED.png",
+      "size": 1452,
+      "date": 132817636602576185
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DISPLAYED.svg",
+      "size": 2352,
+      "date": 132817636602586157
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME.png",
+      "size": 1452,
+      "date": 132817636602596129
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME.svg",
+      "size": 2352,
+      "date": 132817636602596129
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME_DISPLAYED.png",
+      "size": 1452,
+      "date": 132817636602606102
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME_DISPLAYED.svg",
+      "size": 2352,
+      "date": 132817636602606102
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN.png",
+      "size": 1452,
+      "date": 132817636602606102
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN.svg",
+      "size": 2352,
+      "date": 132817636602616086
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN_ACTIVE.png",
+      "size": 1452,
+      "date": 132817636602616086
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN_ACTIVE.svg",
+      "size": 2352,
+      "date": 132817636602626059
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN.png",
+      "size": 1452,
+      "date": 132817636602626059
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN.svg",
+      "size": 2352,
+      "date": 132817636602636025
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN_ACTIVE.png",
+      "size": 1452,
+      "date": 132817636602636025
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN_ACTIVE.svg",
+      "size": 2352,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_TACAN.png",
+      "size": 1707,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_TACAN_DISPLAYED.png",
+      "size": 1452,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_TACAN_FLIGHTPLAN.png",
+      "size": 1452,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_TACAN_FLIGHTPLAN_ACTIVE.png",
+      "size": 1452,
+      "date": 132817636602655975
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_VORTAC.png",
+      "size": 1452,
+      "date": 132817636602655975
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_MAP_VOR_VORTAC.svg",
+      "size": 2655,
+      "date": 132817636602655975
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_TOP_DSCNT_BLUE.svg",
+      "size": 2606,
+      "date": 132817636602665942
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/ICON_TOP_DSCNT_WHITE.svg",
+      "size": 2607,
+      "date": 132817636602665942
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/WAYPOINT_FLIGHTPLAN.png",
+      "size": 961,
+      "date": 132817636602665942
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/WAYPOINT_FLIGHTPLAN.svg",
+      "size": 2376,
+      "date": 132817636602675916
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/WAYPOINT_NON_FLIGHTPLAN.png",
+      "size": 1434,
+      "date": 132817636602675916
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/WAYPOINT_NON_FLIGHTPLAN.svg",
+      "size": 2220,
+      "date": 132817636602675916
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/WAYPOINT_TO_FLIGHTPLAN.png",
+      "size": 991,
+      "date": 132817636602695864
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/Images/WAYPOINT_TO_FLIGHTPLAN.svg",
+      "size": 2414,
+      "date": 132817636602705834
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/DDI/mapConfig.json",
+      "size": 2868,
+      "date": 132817636602705834
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/EFB/template.html",
+      "size": 572052,
+      "date": 134409261422105227
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/EFB/template.js",
+      "size": 1733,
+      "date": 134409261422115263
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/EICAS/template.html",
+      "size": 228322,
+      "date": 132924649271049895
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/EICAS/template.js",
+      "size": 1746,
+      "date": 132924649271059868
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/Gunsight/template.html",
+      "size": 224510,
+      "date": 134409261453009180
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/Gunsight/template.js",
+      "size": 1764,
+      "date": 134409261453009180
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/HUD/template.html",
+      "size": 243520,
+      "date": 134409261488706213
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/HUD/template.js",
+      "size": 1734,
+      "date": 134409261488706213
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/PFD/template.html",
+      "size": 972464,
+      "date": 134409261543521143
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/H60/PFD/template.js",
+      "size": 1733,
+      "date": 134409261543526142
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/MAP/mapConfig.json",
+      "size": 2868,
+      "date": 132817636602705834
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/AP/AP_SCREEN.css",
+      "size": 665,
+      "date": 132914606564443629
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/AP/AP_SCREEN.html",
+      "size": 566,
+      "date": 132914599446863818
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/AP/AP_SCREEN.js",
+      "size": 4065,
+      "date": 132914596090124736
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/AP/fonts/Glass_Gauge.ttf",
+      "size": 93468,
+      "date": 132914564057392621
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/AP/fonts/mono.ttf",
+      "size": 136716,
+      "date": 132914564057602058
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/misc/misc.css",
+      "size": 451,
+      "date": 132954339620942066
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/misc/misc.html",
+      "size": 248,
+      "date": 132954341415401186
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/misc/misc.js",
+      "size": 5227,
+      "date": 132954343555529281
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/AltitudeRollers/AltitudeRollers.css",
+      "size": 2180,
+      "date": 132817636601967817
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/AltitudeRollers/AltitudeRollers.html",
+      "size": 1322,
+      "date": 132817636601977785
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/AltitudeRollers/AltitudeRollers.js",
+      "size": 3097,
+      "date": 132817636601987765
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI.css",
+      "size": 13547,
+      "date": 132905698718647150
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI.js",
+      "size": 8773,
+      "date": 132883629262342625
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_ADI.html",
+      "size": 3017,
+      "date": 132817636601997735
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_ADI.js",
+      "size": 5174,
+      "date": 132817636602007704
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_Engine.html",
+      "size": 4310,
+      "date": 132817636602027652
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_Engine.js",
+      "size": 5530,
+      "date": 132905698718667096
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_Fuel.html",
+      "size": 4370,
+      "date": 132882020208185360
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_Fuel.js",
+      "size": 6040,
+      "date": 132888223725252231
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_HSI.js",
+      "size": 8483,
+      "date": 132839554603403726
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_HSIndicator.html",
+      "size": 1489,
+      "date": 132817636602117419
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_HSIndicator.js",
+      "size": 33021,
+      "date": 132839520043418930
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_HUD.html",
+      "size": 15038,
+      "date": 132887894338407293
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_HUD.js",
+      "size": 38574,
+      "date": 132930929628826754
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_Map.js",
+      "size": 3155,
+      "date": 132841546378216969
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_MenuSupport.html",
+      "size": 1414,
+      "date": 132817636602177254
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_MenuSupport.js",
+      "size": 811,
+      "date": 132817636602187230
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_MenuTactical.html",
+      "size": 1518,
+      "date": 132842256498960114
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_MenuTactical.js",
+      "size": 694,
+      "date": 132842231227165398
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_NotImplemented.html",
+      "size": 300,
+      "date": 132817636602257039
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_NotImplemented.js",
+      "size": 849,
+      "date": 132817636602257039
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_Page.js",
+      "size": 923,
+      "date": 132817636602267009
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_RDR.html",
+      "size": 4759,
+      "date": 132845472696028282
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_RDR.js",
+      "size": 7892,
+      "date": 132848195683490571
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/FA18_DDI_WaypointManager.js",
+      "size": 15290,
+      "date": 132817636602286966
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_CSTR_AMBER.svg",
+      "size": 2420,
+      "date": 132817636602306902
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_CSTR_MAGENTA.svg",
+      "size": 2422,
+      "date": 132817636602316876
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_CSTR_WHITE.svg",
+      "size": 2420,
+      "date": 132817636602316876
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_LEVEL_OFF_BLUE.svg",
+      "size": 2613,
+      "date": 132817636602326851
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_LEVEL_OFF_MAGENTA.svg",
+      "size": 2616,
+      "date": 132817636602346796
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT.png",
+      "size": 1452,
+      "date": 132817636602376717
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT.svg",
+      "size": 2352,
+      "date": 132817636602376717
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT7.png",
+      "size": 1452,
+      "date": 132817636602376717
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT8.png",
+      "size": 1452,
+      "date": 132817636602386690
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_HELIPORT_PINK.png",
+      "size": 1452,
+      "date": 132817636602406637
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_NON_TOWERED_NON_SERVICED_PINK.png",
+      "size": 1452,
+      "date": 132817636602416622
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_NON_TOWERED_SEAPLANE_CIV_PINK.png",
+      "size": 1452,
+      "date": 132817636602416622
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_NON_TOWERED_SERVICED_PINK.png",
+      "size": 1452,
+      "date": 132817636602416622
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_PRIVATE_PINK.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_TOWERED_NON_SERVICED_BLUE.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_TOWERED_SEAPLANE_CIV_BLUE.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_TOWERED_SERVICED_BLUE.png",
+      "size": 1452,
+      "date": 132817636602426585
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_AIRPORT_UNKNOWN_PINK.png",
+      "size": 1452,
+      "date": 132817636602436558
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION.png",
+      "size": 1888,
+      "date": 132817636602436558
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION.svg",
+      "size": 2711,
+      "date": 132817636602446532
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION_ACTIVE.png",
+      "size": 1071,
+      "date": 132817636602446532
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION_ACTIVE.svg",
+      "size": 2481,
+      "date": 132817636602446532
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN.png",
+      "size": 961,
+      "date": 132817636602456505
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN.svg",
+      "size": 2376,
+      "date": 132817636602456505
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN_ACTIVE.png",
+      "size": 991,
+      "date": 132817636602466475
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_INTERSECTION_FLIGHTPLAN_ACTIVE.svg",
+      "size": 2414,
+      "date": 132817636602476454
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_NDB_WAYPOINT.png",
+      "size": 1452,
+      "date": 132817636602506372
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_NDB_WAYPOINT.svg",
+      "size": 2352,
+      "date": 132817636602516351
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_PLANE.png",
+      "size": 901,
+      "date": 132817636602516351
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_PLANE.svg",
+      "size": 3120,
+      "date": 132817636602526315
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_PLANE_OTHER.png",
+      "size": 1687,
+      "date": 132817636602526315
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_PLANE_OTHER.svg",
+      "size": 3602,
+      "date": 132817636602526315
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_TCAS_OTHER_A320.svg",
+      "size": 2483,
+      "date": 132817636602536290
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_TCAS_PROX_A320.svg",
+      "size": 2485,
+      "date": 132817636602546266
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_TCAS_RA_A320.svg",
+      "size": 2442,
+      "date": 132817636602556237
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_TCAS_TA_A320.svg",
+      "size": 2424,
+      "date": 132817636602566211
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR.png",
+      "size": 1452,
+      "date": 132817636602576185
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR.svg",
+      "size": 2352,
+      "date": 132817636602576185
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DISPLAYED.png",
+      "size": 1452,
+      "date": 132817636602576185
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DISPLAYED.svg",
+      "size": 2352,
+      "date": 132817636602586157
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME.png",
+      "size": 1452,
+      "date": 132817636602596129
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME.svg",
+      "size": 2352,
+      "date": 132817636602596129
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME_DISPLAYED.png",
+      "size": 1452,
+      "date": 132817636602606102
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME_DISPLAYED.svg",
+      "size": 2352,
+      "date": 132817636602606102
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN.png",
+      "size": 1452,
+      "date": 132817636602606102
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN.svg",
+      "size": 2352,
+      "date": 132817636602616086
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN_ACTIVE.png",
+      "size": 1452,
+      "date": 132817636602616086
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_DME_FLIGHTPLAN_ACTIVE.svg",
+      "size": 2352,
+      "date": 132817636602626059
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN.png",
+      "size": 1452,
+      "date": 132817636602626059
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN.svg",
+      "size": 2352,
+      "date": 132817636602636025
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN_ACTIVE.png",
+      "size": 1452,
+      "date": 132817636602636025
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_FLIGHTPLAN_ACTIVE.svg",
+      "size": 2352,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_TACAN.png",
+      "size": 1707,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_TACAN_DISPLAYED.png",
+      "size": 1452,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_TACAN_FLIGHTPLAN.png",
+      "size": 1452,
+      "date": 132817636602645995
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_TACAN_FLIGHTPLAN_ACTIVE.png",
+      "size": 1452,
+      "date": 132817636602655975
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_VORTAC.png",
+      "size": 1452,
+      "date": 132817636602655975
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_MAP_VOR_VORTAC.svg",
+      "size": 2655,
+      "date": 132817636602655975
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_TOP_DSCNT_BLUE.svg",
+      "size": 2606,
+      "date": 132817636602665942
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/ICON_TOP_DSCNT_WHITE.svg",
+      "size": 2607,
+      "date": 132817636602665942
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/WAYPOINT_FLIGHTPLAN.png",
+      "size": 961,
+      "date": 132817636602665942
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/WAYPOINT_FLIGHTPLAN.svg",
+      "size": 2376,
+      "date": 132817636602675916
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/WAYPOINT_NON_FLIGHTPLAN.png",
+      "size": 1434,
+      "date": 132817636602675916
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/WAYPOINT_NON_FLIGHTPLAN.svg",
+      "size": 2220,
+      "date": 132817636602675916
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/WAYPOINT_TO_FLIGHTPLAN.png",
+      "size": 991,
+      "date": 132817636602695864
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/Images/WAYPOINT_TO_FLIGHTPLAN.svg",
+      "size": 2414,
+      "date": 132817636602705834
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/DDI/mapConfig.json",
+      "size": 2868,
+      "date": 132817636602705834
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/EFD/FA18_EFD_Common.css",
+      "size": 6650,
+      "date": 132817636602715811
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/EFD/FA18_EFD_Common.js",
+      "size": 11933,
+      "date": 132905698718746882
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/EFD/FA18_EFD_Engine.html",
+      "size": 1179,
+      "date": 132817636602725787
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/EFD/FA18_EFD_FuelSystem.html",
+      "size": 3333,
+      "date": 132817636602735764
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/EFD/FA18_EFD_Nozzle.html",
+      "size": 1015,
+      "date": 132817636602735764
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/UFCD/FA18_UFCD_Base.js",
+      "size": 30173,
+      "date": 132905698718756860
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/UFCD/FA18_UFCD_GUI.css",
+      "size": 5228,
+      "date": 132817636602795598
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/UFCD/FA18_UFCD_GUI.html",
+      "size": 5918,
+      "date": 132817636602835492
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/Shared/UFCD/FA18_UFCD_GUI.js",
+      "size": 8856,
+      "date": 132817636602835492
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI.css",
+      "size": 13864,
+      "date": 132905698718627203
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI.html",
+      "size": 5940,
+      "date": 132882001901681338
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI.js",
+      "size": 1888,
+      "date": 132817636601588822
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_Checklist.html",
+      "size": 1462,
+      "date": 132817636601598799
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_Checklist.js",
+      "size": 1201,
+      "date": 132817636601598799
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_FPAS.html",
+      "size": 3381,
+      "date": 132817636601598799
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_FPAS.js",
+      "size": 11858,
+      "date": 132905698718627203
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSI.html",
+      "size": 2128,
+      "date": 132817636601638692
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSI.js",
+      "size": 765,
+      "date": 132817636601668616
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSIAircraftData.html",
+      "size": 2389,
+      "date": 132817636601668616
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSIAircraftData.js",
+      "size": 3431,
+      "date": 132817636601708513
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSIndicator.js",
+      "size": 510,
+      "date": 132817636601718480
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSITacanData.html",
+      "size": 1455,
+      "date": 132817636601728452
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSITacanData.js",
+      "size": 2907,
+      "date": 132905698718638082
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSIWaypointData.html",
+      "size": 2665,
+      "date": 132817636601748400
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_HSIWaypointData.js",
+      "size": 4216,
+      "date": 132817636601758371
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_MenuSupport.js",
+      "size": 367,
+      "date": 132817636601768344
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/DDI/FA18ACC_DDI_WaypointManager.js",
+      "size": 5342,
+      "date": 132841516840952462
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/EFD/FA18ACC_EFD.html",
+      "size": 1997,
+      "date": 132817636601798264
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/EFD/FA18ACC_EFD.js",
+      "size": 4996,
+      "date": 132817636601808234
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/EFD/FA18ACC_EFD_FuelSystemExternal.css",
+      "size": 1448,
+      "date": 132817636601838160
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/EFD/FA18ACC_EFD_FuelSystemExternal.html",
+      "size": 1973,
+      "date": 132817636601838160
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/UFCD/FA18ACC_UFCD.html",
+      "size": 1002,
+      "date": 132817636601858117
+    },
+    {
+      "path": "html_ui/Pages/VCockpit/Instruments/UH60/UH60ACC/UFCD/FA18ACC_UFCD.js",
+      "size": 41159,
+      "date": 132905698718647150
+    },
+    {
+      "path": "html_ui/User/EFB_Backround.jpg",
+      "size": 1407098,
+      "date": 132958219742253095
+    },
+    {
+      "path": "html_ui/User/markers.json",
+      "size": 397,
+      "date": 134177559957406233
+    },
+    {
+      "path": "html_ui/User/README.txt",
+      "size": 1466,
+      "date": 134177672945987153
+    },
+    {
+      "path": "html_ui/User/version.txt",
+      "size": 5,
+      "date": 134181925811356605
+    },
+    {
+      "path": "html_ui/User/waypoints - Copy.csv",
+      "size": 312,
+      "date": 134177672995185611
+    },
+    {
+      "path": "html_ui/User/waypoints.csv",
+      "size": 115,
+      "date": 134180032159175103
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Library.xml",
+      "size": 3395,
+      "date": 134397634123859291
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/NORMAL_NORMALDUST16.tif.DDS",
+      "size": 5592580,
+      "date": 132828259732129690
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/NORMAL_NORMALDUST16.tif.DDS.FLAGS",
+      "size": 21,
+      "date": 134395290776107135
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/NORMAL_NORMALDUST16.tif.DDS.json",
+      "size": 185,
+      "date": 132828259732129690
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/SMOKE16CLEAR.tif.DDS",
+      "size": 5592580,
+      "date": 132828259576164824
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/SMOKE16CLEAR.tif.DDS.FLAGS",
+      "size": 39,
+      "date": 134395290776097137
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/SMOKE16CLEAR.tif.DDS.json",
+      "size": 249,
+      "date": 132828259576164824
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/TC_FLAME.PNG.DDS",
+      "size": 22020,
+      "date": 134395296286654688
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/TC_FLAME.PNG.DDS.FLAGS",
+      "size": 39,
+      "date": 134395297105193574
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/TC_FLAME.PNG.DDS.json",
+      "size": 249,
+      "date": 134395296286654688
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/tracer.png.DDS",
+      "size": 22020,
+      "date": 134395297269403635
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/tracer.png.DDS.FLAGS",
+      "size": 39,
+      "date": 134395297314718376
+    },
+    {
+      "path": "MaterialLibs/materials-flares/Textures/tracer.png.DDS.json",
+      "size": 249,
+      "date": 134395297269403635
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_Anim_Template.xml",
+      "size": 4257,
+      "date": 134397546117393645
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_Autopilot.xml",
+      "size": 50366,
+      "date": 134398462880233524
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_FX_Template.xml",
+      "size": 19244,
+      "date": 134409271416699722
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_Lighting_Template.xml",
+      "size": 1701,
+      "date": 134397552969486927
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_MFD_Template.xml",
+      "size": 39240,
+      "date": 134397816411567880
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_Switch_Template.xml",
+      "size": 8860,
+      "date": 134408936931305419
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/DeltaSim_Variants_Template.xml",
+      "size": 13700,
+      "date": 134403844311321993
+    },
+    {
+      "path": "ModelBehaviorDefs/DeltaSim-UH60/Index.xml",
+      "size": 460,
+      "date": 134404677814222291
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/ai.cfg",
+      "size": 1512,
+      "date": 133208288800000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/aircraft.cfg",
+      "size": 16129,
+      "date": 134399241248899555
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Approach.flt",
+      "size": 4897,
+      "date": 134397721732007262
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/apron.FLT",
+      "size": 3963,
+      "date": 134408937633366392
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/cameras.cfg",
+      "size": 24681,
+      "date": 133343573380000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Checklist/DA62_Checklist.xml",
+      "size": 20149,
+      "date": 132593099273176462
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/climb.FLT",
+      "size": 5214,
+      "date": 134408939319658001
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/cockpit.cfg",
+      "size": 5262,
+      "date": 133311132000000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Cruise.flt",
+      "size": 5267,
+      "date": 134408945874011123
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/engines.cfg",
+      "size": 9807,
+      "date": 134393713689844841
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/final.FLT",
+      "size": 5155,
+      "date": 134408939494464393
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/flight_model.cfg",
+      "size": 16393,
+      "date": 134408953381099921
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/gameplay.cfg",
+      "size": 1142,
+      "date": 133208288800000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/hangar.flt",
+      "size": 4194,
+      "date": 134399256658644833
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HH60M/HH60M.xml",
+      "size": 2942,
+      "date": 134194871277810154
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HH60M/model.CFG",
+      "size": 675,
+      "date": 133416955078483237
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HH60U/HH60U.xml",
+      "size": 2832,
+      "date": 134403897579444571
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HH60U/model.CFG",
+      "size": 675,
+      "date": 134192893116634887
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HH60W/HH60W.xml",
+      "size": 2782,
+      "date": 134400323979778788
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HH60W/model.CFG",
+      "size": 675,
+      "date": 133413928872435339
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HIRSS/model.CFG",
+      "size": 681,
+      "date": 134186959114761072
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.HIRSS/UH60M_HIRSS.xml",
+      "size": 655,
+      "date": 134400318745981176
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.MH60M/MH60M.xml",
+      "size": 2715,
+      "date": 134192914967988111
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.MH60M/model.CFG",
+      "size": 675,
+      "date": 133417003756175043
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.MH60MDAP/MH60MDAP.xml",
+      "size": 2719,
+      "date": 134392065475375269
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.MH60MDAP/model.CFG",
+      "size": 678,
+      "date": 134192912765123662
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.S70i/model.CFG",
+      "size": 674,
+      "date": 134186960748279179
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.S70i/S70i.xml",
+      "size": 3084,
+      "date": 134400315530235805
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.S70i_Helitak/model.CFG",
+      "size": 682,
+      "date": 134392598184719927
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.S70i_Helitak/S70i_Helitak.xml",
+      "size": 3086,
+      "date": 134400315678250685
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.UH60HRT/model.CFG",
+      "size": 677,
+      "date": 133416961638924488
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model.UH60HRT/UH60HRT.xml",
+      "size": 2846,
+      "date": 134400317632023061
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model/model.CFG",
+      "size": 708,
+      "date": 133876905215759611
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Model/UH60M.XML",
+      "size": 26465,
+      "date": 134409270735917508
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model/UH60M_LOD00.bin",
+      "size": 27794536,
+      "date": 134409271614608065
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model/UH60M_LOD00.gltf",
+      "size": 2449961,
+      "date": 134409271614803160
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model/UH60Mint.xml",
+      "size": 55282,
+      "date": 134408959920895229
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model/UH60Mint_LOD00.bin",
+      "size": 24349664,
+      "date": 134408939904653199
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/model/UH60Mint_LOD00.gltf",
+      "size": 1305047,
+      "date": 134408939904763406
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Notice.txt",
+      "size": 2624,
+      "date": 133343565980000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_ALTdsp.bmp",
+      "size": 8134,
+      "date": 132909934546562923
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_ALTdsp.xml",
+      "size": 957,
+      "date": 129510239620000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_att.bmp",
+      "size": 2796,
+      "date": 128157044980000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_backgrnd.bmp",
+      "size": 335880,
+      "date": 128501758520000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_bc.bmp",
+      "size": 2796,
+      "date": 128157045020000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_button1.bmp",
+      "size": 3532,
+      "date": 128157030900000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_button2.bmp",
+      "size": 3556,
+      "date": 128157031140000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_button3.bmp",
+      "size": 2992,
+      "date": 128501741900000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_button3_in.bmp",
+      "size": 3016,
+      "date": 128501741820000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_crs.bmp",
+      "size": 2796,
+      "date": 128157045100000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_dclt.bmp",
+      "size": 2812,
+      "date": 128157045140000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_decals.bmp",
+      "size": 334896,
+      "date": 128178424260000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_dim1.bmp",
+      "size": 335898,
+      "date": 128157050060000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_dim2.bmp",
+      "size": 335898,
+      "date": 128157050220000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_dim3.bmp",
+      "size": 335898,
+      "date": 128157050400000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_epr.bmp",
+      "size": 2796,
+      "date": 128157045200000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_fldi.bmp",
+      "size": 2812,
+      "date": 128157045240000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_gps.bmp",
+      "size": 2812,
+      "date": 128157045260000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_GPS_ON.bmp",
+      "size": 2928,
+      "date": 128157030240000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_hdg.bmp",
+      "size": 2796,
+      "date": 128157045300000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_HDGdsp.bmp",
+      "size": 7380,
+      "date": 129445510120000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_knob1.bmp",
+      "size": 2680,
+      "date": 128157047080000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_lvl.bmp",
+      "size": 2796,
+      "date": 128157045340000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_off.bmp",
+      "size": 2812,
+      "date": 128157045420000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_screen.bmp",
+      "size": 335160,
+      "date": 128501761020000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_spd.bmp",
+      "size": 2796,
+      "date": 128157045480000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_SPD.xml",
+      "size": 1408,
+      "date": 132909948283446916
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_spd_bg.bmp",
+      "size": 7184,
+      "date": 129445467280000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_VS.bmp",
+      "size": 7976,
+      "date": 129445517420000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_VS.xml",
+      "size": 1532,
+      "date": 129445526800000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AFCSCP_yd.bmp",
+      "size": 2796,
+      "date": 128157044780000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AICP.xml",
+      "size": 8984,
+      "date": 128202601220000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AICP_backgrnd.bmp",
+      "size": 304360,
+      "date": 128200999080000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AICP_disag.bmp",
+      "size": 1496,
+      "date": 128199445660000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AICP_eng.bmp",
+      "size": 3592,
+      "date": 128199443160000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AICP_eng_on.bmp",
+      "size": 1436,
+      "date": 128199445380000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AP_DISP1.xml",
+      "size": 2578,
+      "date": 132921909270548449
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AP_DISP2 - Copy.xml",
+      "size": 2450,
+      "date": 132921890966045686
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/AP_DISP2.xml",
+      "size": 2487,
+      "date": 132921911169024522
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/CHECKER.bmp",
+      "size": 520031,
+      "date": 132921884358099666
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD1.xml",
+      "size": 6758,
+      "date": 132924096930182441
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_bg1.bmp",
+      "size": 65256,
+      "date": 129430654380000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_bg2.bmp",
+      "size": 65272,
+      "date": 129430689220000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_bg3.bmp",
+      "size": 65276,
+      "date": 129430694940000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_dim1.bmp",
+      "size": 65610,
+      "date": 129520672760000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_dim2.bmp",
+      "size": 65610,
+      "date": 129520672080000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_dim3.bmp",
+      "size": 65610,
+      "date": 129520671280000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/AP/MCD_off.bmp",
+      "size": 64644,
+      "date": 129509261940000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/H60M/ATT.xml",
+      "size": 2684,
+      "date": 132929187682912620
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/H60M/ATT_backgrnd.bmp",
+      "size": 7000,
+      "date": 127928918360000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/H60M/ATT_number.bmp",
+      "size": 30360,
+      "date": 127929226380000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/H60M/ATT_number_mask.bmp",
+      "size": 6020,
+      "date": 127928924820000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/H60M/ATT_screen.bmp",
+      "size": 6668,
+      "date": 127928924600000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/PANEL.CFG",
+      "size": 1572,
+      "date": 134396939742320514
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/panel.xml",
+      "size": 8067,
+      "date": 132817594908629332
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/StandaloneModule.wasm",
+      "size": 1722599,
+      "date": 134151680336977291
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/AFCS.xml",
+      "size": 643,
+      "date": 134199904812289834
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/AircraftStart.xml",
+      "size": 1784,
+      "date": 134408945758342082
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/Aurals.xml",
+      "size": 933,
+      "date": 133892319334075977
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/Avionics.xml",
+      "size": 2301,
+      "date": 134186093885643874
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/Cargo_SYS.xml",
+      "size": 2417,
+      "date": 134409270574654852
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/ENG_SYS.xml",
+      "size": 4537,
+      "date": 134408953512171988
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Panel/Systems/Systems.xml",
+      "size": 4428,
+      "date": 134408950605493367
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/runway.FLT",
+      "size": 5010,
+      "date": 134408939726052059
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Sound/DeltaSim_H60.PC.PCK",
+      "size": 5308918,
+      "date": 134396357133392366
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Sound/sound.xml",
+      "size": 10285,
+      "date": 134396917043920559
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Soundai/DeltaSim_H60.PC.PCK",
+      "size": 5260313,
+      "date": 134396261025027684
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/Soundai/soundai.xml",
+      "size": 6705,
+      "date": 133892310608210775
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/systems.cfg",
+      "size": 15274,
+      "date": 134409268965602678
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/taxi.FLT",
+      "size": 4760,
+      "date": 134408939835268094
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/Decals_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134403851090607145
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/Decals_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134403851090607145
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391936643683804
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391936643683804
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134391863429147837
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134391863429147837
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391936637068032
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391936637068032
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134391863426128783
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134391863426128783
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134391936622265899
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391936622265899
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_Parts_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134391936615711721
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/EXT_Body_Parts_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391936615711721
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134192900091832262
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134192900091832262
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/texture.CFG",
+      "size": 149,
+      "date": 132896960269884635
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160th/thumbnail.JPG",
+      "size": 195943,
+      "date": 134392605471019771
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thDap/texture.CFG",
+      "size": 139,
+      "date": 134180242549415794
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thDap/thumbnail.JPG",
+      "size": 201319,
+      "date": 134392605590355338
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134393744395019729
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393744395019729
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134393744384377058
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393744384377058
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134393744367898538
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393744367898538
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_Parts_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134393744360425487
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/EXT_Body_Parts_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393744360425487
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134393751114467623
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134393751114467623
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/texture.CFG",
+      "size": 139,
+      "date": 134180245187501570
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thNavy/thumbnail.JPG",
+      "size": 215954,
+      "date": 134392605822198931
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134393746207744931
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393746207744931
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134393746199235553
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393746199235553
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134393746177397836
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393746177397836
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_Parts_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134393746169037266
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/EXT_Body_Parts_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393746169037266
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134393750831493788
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134393750831493788
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/texture.CFG",
+      "size": 139,
+      "date": 134180242549415794
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.160thSnow/thumbnail.JPG",
+      "size": 231890,
+      "date": 134392605726696625
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391917103247866
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391917103247866
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391917096064630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391917096064630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/EXT_Body_Static_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134199863009561879
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/EXT_Body_Static_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134199863009561879
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134199879241856910
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134199879241856910
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/rotor_albedo.png.DDS",
+      "size": 5592560,
+      "date": 134199874648865203
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/rotor_albedo.png.DDS.json",
+      "size": 119,
+      "date": 134199874648865203
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/texture.CFG",
+      "size": 33,
+      "date": 134199860612355285
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.20981/thumbnail.JPG",
+      "size": 196898,
+      "date": 134392606452553724
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391916531398263
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391916531398263
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391916523576357
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391916523576357
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134196642031235595
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134196642031235595
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/texture.CFG",
+      "size": 64,
+      "date": 134196635672038174
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.21018/thumbnail.JPG",
+      "size": 203563,
+      "date": 134392605066529659
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.A60001/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134196652481378259
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.A60001/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134196652481378259
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.A60001/texture.CFG",
+      "size": 147,
+      "date": 134196649613801454
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.A60001/thumbnail.JPG",
+      "size": 194005,
+      "date": 134392606332909338
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134399237954981506
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134399237954981506
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134399237946170455
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134399237946170455
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134399237920692152
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134399237920692152
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_Static_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134399245744176307
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/EXT_Body_Static_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134399245744176307
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134399236417882270
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134399236417882270
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/rotor_albedo.png.DDS",
+      "size": 5592560,
+      "date": 134399254249579964
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/rotor_albedo.png.DDS.json",
+      "size": 119,
+      "date": 134399254249579964
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/texture.CFG",
+      "size": 176,
+      "date": 134392601341257145
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.aerotech/thumbnail.JPG",
+      "size": 226582,
+      "date": 134399256290856655
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391938171709052
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391938171709052
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134391938185148832
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134391938185148832
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391938171428604
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391938171428604
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134391938191728518
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134391938191728518
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134391938152724870
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391938152724870
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_HIRSS_OcclusionRoughnessMetallic.png.DDS",
+      "size": 2796344,
+      "date": 134391938156081472
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_HIRSS_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134391938156081472
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_Parts_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134391938145823400
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_Parts_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391938145823400
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_Parts_Normal.png.DDS",
+      "size": 5592560,
+      "date": 134186890742231253
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_Parts_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134186890742231253
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_Parts_OcclusionRoughnessMetallic.png.DDS",
+      "size": 2796344,
+      "date": 134391938160076340
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/EXT_Body_Parts_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134391938160076340
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134186944929992205
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134186944929992205
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/Pilot_Main_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134393702790071377
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/Pilot_Main_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134393702790071377
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/texture.CFG",
+      "size": 149,
+      "date": 132970325366936734
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.civ/thumbnail.JPG",
+      "size": 195301,
+      "date": 134392606204633760
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60U/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134186942034146706
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60U/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134186942034146706
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60U/texture.CFG",
+      "size": 175,
+      "date": 132928366849997397
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60U/thumbnail.JPG",
+      "size": 199653,
+      "date": 134392605331697159
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60W/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134186938625463369
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60W/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134186938625463369
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60W/texture.CFG",
+      "size": 175,
+      "date": 133455215164538179
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.GREY60W/thumbnail.JPG",
+      "size": 209488,
+      "date": 134392604528128261
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391937164339457
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391937164339457
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134391937159989608
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391937159989608
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134391937141443260
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391937141443260
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_Parts_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134391937133302893
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.grey/EXT_Body_Parts_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134391937133302893
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.HIRSS/texture.CFG",
+      "size": 33,
+      "date": 134186963528174501
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.HIRSS/thumbnail.JPG",
+      "size": 193925,
+      "date": 134392606075039547
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.HRT/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134186989304694659
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.HRT/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134186989304694659
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.HRT/texture.CFG",
+      "size": 176,
+      "date": 132939965165007895
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.HRT/thumbnail.JPG",
+      "size": 194817,
+      "date": 134392605942531702
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.MEDEVAC/Livery_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134186936736373241
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.MEDEVAC/Livery_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134186936736373241
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.MEDEVAC/texture.CFG",
+      "size": 176,
+      "date": 132939965165007895
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture.MEDEVAC/thumbnail.JPG",
+      "size": 198223,
+      "date": 134392604752300559
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AF_01_D.png.DDS",
+      "size": 1398248,
+      "date": 134408931971840028
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AF_01_D.png.DDS.json",
+      "size": 102,
+      "date": 134408931971840028
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AF_01_etc_D.png.DDS",
+      "size": 699192,
+      "date": 134408931971845016
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AF_01_etc_D.png.DDS.json",
+      "size": 102,
+      "date": 134408931971845016
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AF_Helmet_01_D.png.DDS",
+      "size": 349672,
+      "date": 134408931971850044
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AF_Helmet_01_D.png.DDS.json",
+      "size": 102,
+      "date": 134408931971850044
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AmmoBox_co.png.DDS",
+      "size": 2796344,
+      "date": 134409269319708799
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/AmmoBox_co.png.DDS.json",
+      "size": 102,
+      "date": 134409269319708799
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decal.png.DDS",
+      "size": 22369796,
+      "date": 134408931971398726
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decal.png.DDS.FLAGS",
+      "size": 49,
+      "date": 133407547065665321
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decal.png.DDS.json",
+      "size": 182,
+      "date": 134408931971398726
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decal_EM.png.DDS",
+      "size": 11184952,
+      "date": 134408931971393688
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decal_EM.png.DDS.json",
+      "size": 102,
+      "date": 134408931971393688
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decals_EXT.png.DDS",
+      "size": 22369776,
+      "date": 134409269317173489
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Decals_EXT.png.DDS.json",
+      "size": 119,
+      "date": 134409269317173489
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/dommon_eye_d.png.DDS",
+      "size": 174904,
+      "date": 134408931972480760
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/dommon_eye_d.png.DDS.json",
+      "size": 102,
+      "date": 134408931972480760
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_BaseColor.png.DDS",
+      "size": 22369796,
+      "date": 134409269319404394
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_BaseColor.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_BaseColor.png.DDS.json",
+      "size": 127,
+      "date": 134409269319404394
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134409269319059667
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_Normal.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_Normal.png.DDS.json",
+      "size": 185,
+      "date": 134409269319059667
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS",
+      "size": 22369796,
+      "date": 134409269319184956
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_1_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 191,
+      "date": 134409269319184956
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_BaseColor.png.DDS",
+      "size": 22369796,
+      "date": 134409269318393546
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_BaseColor.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_BaseColor.png.DDS.json",
+      "size": 127,
+      "date": 134409269318393546
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134409269318233357
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_Normal.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_Normal.png.DDS.json",
+      "size": 185,
+      "date": 134409269318233357
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS",
+      "size": 22369796,
+      "date": 134409269318308362
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_2_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 191,
+      "date": 134409269318308362
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134408931971584242
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134408931971584242
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134408931971443824
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_Normal.png.DDS.FLAGS",
+      "size": 22,
+      "date": 134199683072304225
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_Normal.png.DDS.json",
+      "size": 185,
+      "date": 134408931971443824
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_OcclusionRoughnessMetallic.png.DDS",
+      "size": 22369796,
+      "date": 134408931971514077
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_OcclusionRoughnessMetallic.png.DDS.FLAGS",
+      "size": 22,
+      "date": 134199683131416521
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_1_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 191,
+      "date": 134408931971514077
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_2_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134408931971107791
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_2_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134408931971107791
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_2_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134408931970957300
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_2_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134408931970957300
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_2_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134408931971057586
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_2_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134408931971057586
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_3_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134408931971383652
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_3_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134408931971383652
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_3_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134408931971167825
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_3_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134408931971167825
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_3_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134408931971323390
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_3_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134408931971323390
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_4_BaseColor.png.DDS",
+      "size": 22369776,
+      "date": 134408931971799983
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_4_BaseColor.png.DDS.json",
+      "size": 119,
+      "date": 134408931971799983
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_4_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134408931971654462
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_4_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134408931971654462
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_4_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134408931971729674
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Cockpit_4_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134408931971729674
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_HIRSS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134409269319515562
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_HIRSS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134409269319515562
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_HIRSS_Normal.png.DDS",
+      "size": 5592560,
+      "date": 134409269319460480
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_HIRSS_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134409269319460480
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_HIRSS_OcclusionRoughnessMetallic.png.DDS",
+      "size": 2796344,
+      "date": 134409269319485468
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_HIRSS_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134409269319485468
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_BaseColor.png.DDS",
+      "size": 5592580,
+      "date": 134409269317198455
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_BaseColor.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_BaseColor.png.DDS.json",
+      "size": 127,
+      "date": 134409269317198455
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_Normal.png.DDS",
+      "size": 5592560,
+      "date": 134409269317193457
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_Normal.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_Normal.png.DDS.json",
+      "size": 185,
+      "date": 134409269317193457
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_OcclusionRoughnessMetallic.png.DDS",
+      "size": 5592580,
+      "date": 134409269317198455
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_OcclusionRoughnessMetallic.png.DDS.FLAGS",
+      "size": 20,
+      "date": 134187931306211630
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Parts_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 191,
+      "date": 134409269317198455
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Static_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134409269317133479
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Static_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134409269317133479
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Static_Normal.png.DDS",
+      "size": 22369776,
+      "date": 134409269317058336
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Static_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134409269317058336
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Static_OcclusionRoughnessMetallic.png.DDS",
+      "size": 11184952,
+      "date": 134409269317093327
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/EXT_Body_Static_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134409269317093327
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/firefighting_bambibucket_albd.png.DDS",
+      "size": 5592560,
+      "date": 134409269317218508
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/firefighting_bambibucket_albd.png.DDS.json",
+      "size": 119,
+      "date": 134409269317218508
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/firefighting_bambibucket_comp.png.DDS",
+      "size": 2796344,
+      "date": 134409269317208451
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/firefighting_bambibucket_comp.png.DDS.json",
+      "size": 166,
+      "date": 134409269317208451
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/firefighting_bambibucket_norm.png.DDS",
+      "size": 5592560,
+      "date": 134409269317208451
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/firefighting_bambibucket_norm.png.DDS.json",
+      "size": 160,
+      "date": 134409269317208451
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/FIRETANK_BASE.png.DDS",
+      "size": 11184952,
+      "date": 134409269317423925
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/FIRETANK_BASE.png.DDS.json",
+      "size": 102,
+      "date": 134409269317423925
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/FIRETANK_RETRACT_BARRIER_BASE.png.DDS",
+      "size": 11184952,
+      "date": 134409269317473940
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/FIRETANK_RETRACT_BARRIER_BASE.png.DDS.json",
+      "size": 102,
+      "date": 134409269317473940
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/FIRETANK_RETRACT_BASE.png.DDS",
+      "size": 11184952,
+      "date": 134409269317418867
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/FIRETANK_RETRACT_BASE.png.DDS.json",
+      "size": 102,
+      "date": 134409269317418867
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Flam.png.DDS",
+      "size": 2796368,
+      "date": 134409269319530632
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Flam.png.DDS.json",
+      "size": 119,
+      "date": 134409269319530632
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/H60_Decal_sheet_Alb.png.DDS",
+      "size": 5592560,
+      "date": 134409269317644368
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/H60_Decal_sheet_Alb.png.DDS.json",
+      "size": 119,
+      "date": 134409269317644368
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/H60_Decal_sheet_Norm.png.DDS",
+      "size": 5592560,
+      "date": 134409269317634273
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/H60_Decal_sheet_Norm.png.DDS.json",
+      "size": 160,
+      "date": 134409269317634273
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Head_101_D.png.DDS",
+      "size": 349672,
+      "date": 134408931971855055
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Head_101_D.png.DDS.json",
+      "size": 102,
+      "date": 134408931971855055
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/HOSE_BASE_BASE.png.DDS",
+      "size": 11184952,
+      "date": 134409269317549196
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/HOSE_BASE_BASE.png.DDS.json",
+      "size": 102,
+      "date": 134409269317549196
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/HOSE_HOOKUP_BASE.png.DDS",
+      "size": 11184952,
+      "date": 134409269317604140
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/HOSE_HOOKUP_BASE.png.DDS.json",
+      "size": 102,
+      "date": 134409269317604140
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/knobTex1_c-1.png.DDS",
+      "size": 11184952,
+      "date": 134408931971825028
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/knobTex1_c-1.png.DDS.json",
+      "size": 102,
+      "date": 134408931971825028
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/LGT_EMMIS.png.DDS",
+      "size": 699192,
+      "date": 134409269317203446
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/LGT_EMMIS.png.DDS.json",
+      "size": 102,
+      "date": 134409269317203446
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Livery_EXT.png.DDS",
+      "size": 22369796,
+      "date": 134409269319410350
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Livery_EXT.png.DDS.FLAGS",
+      "size": 49,
+      "date": 133455219817627518
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Livery_EXT.png.DDS.json",
+      "size": 182,
+      "date": 134409269319410350
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/m134d_co.png.DDS",
+      "size": 11184952,
+      "date": 134409269319668802
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/m134d_co.png.DDS.json",
+      "size": 102,
+      "date": 134409269319668802
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/M230_AmmoBelt_co.png.DDS",
+      "size": 11184952,
+      "date": 134409269319748860
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/M230_AmmoBelt_co.png.DDS.json",
+      "size": 102,
+      "date": 134409269319748860
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/M230_co.png.DDS",
+      "size": 11184952,
+      "date": 134409269319703796
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/M230_co.png.DDS.json",
+      "size": 102,
+      "date": 134409269319703796
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/MagneticCompass_albd.png.DDS",
+      "size": 174992,
+      "date": 134408931971860030
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/MagneticCompass_albd.png.DDS.json",
+      "size": 119,
+      "date": 134408931971860030
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Mesh_albedo.png.DDS",
+      "size": 349680,
+      "date": 134409269319520633
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Mesh_albedo.png.DDS.json",
+      "size": 119,
+      "date": 134409269319520633
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Mesh_metal.png.DDS",
+      "size": 174904,
+      "date": 134409269319520633
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Mesh_metal.png.DDS.json",
+      "size": 166,
+      "date": 134409269319520633
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Mesh_normal.png.DDS",
+      "size": 349680,
+      "date": 134409269319520633
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Mesh_normal.png.DDS.json",
+      "size": 160,
+      "date": 134409269319520633
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/mounting_co.png.DDS",
+      "size": 699192,
+      "date": 134409269319673841
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/mounting_co.png.DDS.json",
+      "size": 102,
+      "date": 134409269319673841
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Pilot_Face_BaseColor.png.DDS",
+      "size": 11184952,
+      "date": 134408931972475699
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Pilot_Face_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134408931972475699
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Pilot_Main_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134408931972235230
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Pilot_Main_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134408931972235230
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Pilot_Main_Normal.png.DDS",
+      "size": 5592560,
+      "date": 134408931972185132
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Pilot_Main_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134408931972185132
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/River_MFOS_BaseColor.png.DDS",
+      "size": 2796344,
+      "date": 134408931972119971
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/River_MFOS_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134408931972119971
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/River_MFOS_Normal.png.DDS",
+      "size": 5592560,
+      "date": 134408931971975437
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/River_MFOS_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134408931971975437
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/River_MFOS_OcclusionRoughnessMetallic.png.DDS",
+      "size": 2796344,
+      "date": 134408931972085693
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/River_MFOS_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134408931972085693
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Rivets_albd.png.DDS",
+      "size": 349680,
+      "date": 134409269317624274
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Rivets_albd.png.DDS.json",
+      "size": 119,
+      "date": 134409269317624274
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Rivets_norm.png.DDS",
+      "size": 349680,
+      "date": 134409269317619198
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Rivets_norm.png.DDS.json",
+      "size": 160,
+      "date": 134409269317619198
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/rotor_albedo.png.DDS",
+      "size": 5592560,
+      "date": 134409269317153481
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/rotor_albedo.png.DDS.json",
+      "size": 119,
+      "date": 134409269317153481
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/SeatStick_co.png.DDS",
+      "size": 11184952,
+      "date": 134408931971920386
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/SeatStick_co.png.DDS.json",
+      "size": 102,
+      "date": 134408931971920386
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/tail_rotor_albedo.png.DDS",
+      "size": 22369776,
+      "date": 134409269317148476
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/tail_rotor_albedo.png.DDS.json",
+      "size": 119,
+      "date": 134409269317148476
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/texture.CFG",
+      "size": 72,
+      "date": 133458028675390543
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/thumbnail.JPG",
+      "size": 193573,
+      "date": 134392604372042022
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Water_BaseColor.png.DDS",
+      "size": 43832,
+      "date": 134409269317233577
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Water_BaseColor.png.DDS.json",
+      "size": 102,
+      "date": 134409269317233577
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Water_Normal.png.DDS",
+      "size": 87536,
+      "date": 134409269317223576
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Water_Normal.png.DDS.json",
+      "size": 160,
+      "date": 134409269317223576
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Water_OcclusionRoughnessMetallic.png.DDS",
+      "size": 43832,
+      "date": 134409269317223576
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/Water_OcclusionRoughnessMetallic.png.DDS.json",
+      "size": 166,
+      "date": 134409269317223576
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/YELLOW_HOSE_BASE.png.DDS",
+      "size": 2796344,
+      "date": 134409269317564163
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60/texture/YELLOW_HOSE_BASE.png.DDS.json",
+      "size": 102,
+      "date": 134409269317564163
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/ai.cfg",
+      "size": 1444,
+      "date": 132696655700000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/aircraft.cfg",
+      "size": 1259,
+      "date": 134097937625519823
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/Approach.flt",
+      "size": 3301,
+      "date": 132650244060000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/apron.FLT",
+      "size": 3360,
+      "date": 132650244100000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/cameras.cfg",
+      "size": 24815,
+      "date": 132805367840000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/climb.FLT",
+      "size": 3303,
+      "date": 132650244060000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/cockpit.cfg",
+      "size": 4372,
+      "date": 132740780080000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/Cruise.flt",
+      "size": 3298,
+      "date": 132650244060000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/engines.cfg",
+      "size": 12746,
+      "date": 132972554560000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/final.FLT",
+      "size": 3046,
+      "date": 132650244060000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/flight_model.cfg",
+      "size": 16013,
+      "date": 133897642554208212
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/gameplay.cfg",
+      "size": 1187,
+      "date": 132696644440000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/hangar.flt",
+      "size": 2962,
+      "date": 132650244100000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/model/H60_CargoISU.xml",
+      "size": 940,
+      "date": 133897641817622707
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/model/ISU.bin",
+      "size": 442316,
+      "date": 134397637129894008
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/model/ISU.gltf",
+      "size": 5527,
+      "date": 134397637129894008
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/model/model.CFG",
+      "size": 565,
+      "date": 133897615352911161
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/Panel/PANEL.CFG",
+      "size": 143,
+      "date": 133897613052412640
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/runway.FLT",
+      "size": 3198,
+      "date": 132825747480000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/Sound/sound.xml",
+      "size": 4904,
+      "date": 132629676440000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/Soundai/soundai.xml",
+      "size": 4904,
+      "date": 132629676440000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/systems.cfg",
+      "size": 5178,
+      "date": 132879384940000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/target_performance.cfg",
+      "size": 1759,
+      "date": 132629676500000000
+    },
+    {
+      "path": "Simobjects/Airplanes/UH60_CargoISU/taxi.FLT",
+      "size": 2947,
+      "date": 132650244100000000
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/H60_Effects/LargeCalGun.spb",
+      "size": 7700,
+      "date": 134397637130394262
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/H60_Effects/TracerMinigun.spb",
+      "size": 7646,
+      "date": 134397637130078981
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/H60_Effects/VisualEffectLibrary.xml",
+      "size": 259,
+      "date": 134397637130394262
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/H60_Effects/WaterDropFXRed.spb",
+      "size": 6379,
+      "date": 134397637130319283
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/H60_Effects/WaterDropFXWhite.spb",
+      "size": 6381,
+      "date": 134397637130139026
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/H60_Effects/WaterdropWhiteTank.spb",
+      "size": 6383,
+      "date": 134397637130254069
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/touchingcloud-effect-downwash/Downwash sand.spb",
+      "size": 6935,
+      "date": 134397637130669451
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/touchingcloud-effect-downwash/Downwash water.spb",
+      "size": 6796,
+      "date": 134397637130539408
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/touchingcloud-effect-downwash/Downwash.spb",
+      "size": 6074,
+      "date": 134397637130784559
+    },
+    {
+      "path": "VisualEffectLibs/H60FX/touchingcloud-effect-downwash/VisualEffectLibrary.xml",
+      "size": 172,
+      "date": 134397637130789585
+    }
+  ]
+}

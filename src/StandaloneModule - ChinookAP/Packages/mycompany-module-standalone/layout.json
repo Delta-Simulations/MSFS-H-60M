@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "path": "ContentInfo/mycompany-module-standalone/Thumbnail.jpg",
+      "size": 13520,
+      "date": 133897620418123631
+    },
+    {
+      "path": "modules/StandaloneModule.wasm",
+      "size": 1722599,
+      "date": 134151680336977291
+    }
+  ]
+}

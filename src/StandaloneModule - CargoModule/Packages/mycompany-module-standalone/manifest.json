@@ -1,0 +1,15 @@
+{
+  "dependencies": [],
+  "content_type": "MISC",
+  "title": "Standalone Module",
+  "manufacturer": "",
+  "creator": "My Company",
+  "package_version": "0.1.0",
+  "minimum_game_version": "1.39.9",
+  "release_notes": {
+    "neutral": {
+      "LastUpdate": "",
+      "OlderHistory": ""
+    }
+  }
+}
