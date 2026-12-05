@@ -2,6 +2,7 @@
 name: Build and Publish Release
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'V*'
